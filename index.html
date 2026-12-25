@@ -1066,7 +1066,7 @@
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)] text-xs">
             <span class="text-[var(--muted-foreground)]">추천: 입문자 ~ 베테랑 필독</span>
-            <button onclick="switchTab('overview')" class="font-medium text-[var(--link)] hover:underline">5대 개념 복습 →</button>
+            <button onclick="openBookDetail('money')" class="px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90">상세 내용 보기 →</button>
           </div>
         </article>
 
@@ -1093,7 +1093,7 @@
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)] text-xs">
             <span class="text-[var(--muted-foreground)]">추천: 뉴스·차트에 쉽게 흔들리는 독자</span>
-            <button onclick="switchTab('formula')" class="font-medium text-[var(--link)] hover:underline">심리 매트릭스 →</button>
+            <button onclick="openBookDetail('psychology')" class="px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90">상세 내용 보기 →</button>
           </div>
         </article>
 
@@ -1120,7 +1120,7 @@
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)] text-xs">
             <span class="text-[var(--muted-foreground)]">추천: 자산군 간 연결 고리를 알고 싶은 독자</span>
-            <button onclick="switchTab('egg')" class="font-medium text-[var(--link)] hover:underline">달걀 사이클 →</button>
+            <button onclick="openBookDetail('seminar')" class="px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90">상세 내용 보기 →</button>
           </div>
         </article>
 
@@ -1147,9 +1147,364 @@
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)] text-xs">
             <span class="text-[var(--muted-foreground)]">추천: 투자 철학과 인생관을 다지고 싶은 독자</span>
-            <button onclick="switchTab('speculator')" class="font-medium text-[var(--link)] hover:underline">투기자의 정의 →</button>
+            <button onclick="openBookDetail('wisdom')" class="px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90">상세 내용 보기 →</button>
           </div>
         </article>
+      </div>
+
+      <!-- Detailed Book Reader Section -->
+      <div id="book-detail-section" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+          <div>
+            <span class="text-xs font-bold text-[var(--primary)]">도서별 상세 해설</span>
+            <h3 class="text-base font-bold mt-0.5">책을 선택해 핵심 내용과 실전 원리를 자세히 읽어보세요</h3>
+          </div>
+        </div>
+
+        <!-- Book Sub-tabs -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs">
+          <button data-book-tab="money" class="book-subtab whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] font-medium transition-colors">
+            돈, 뜨겁게 사랑하고 차갑게 다루어라
+          </button>
+          <button data-book-tab="psychology" class="book-subtab whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] font-medium transition-colors">
+            투자는 심리게임이다
+          </button>
+          <button data-book-tab="seminar" class="book-subtab whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] font-medium transition-colors">
+            실전 투자 강의
+          </button>
+          <button data-book-tab="wisdom" class="book-subtab whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] font-medium transition-colors">
+            돈에 대해 생각하고 또 생각하라
+          </button>
+        </div>
+
+        <!-- Detail 1: Money -->
+        <div id="book-detail-money" class="book-detail-panel fade-in space-y-5">
+          <div class="space-y-2">
+            <h4 class="text-lg font-bold">『돈, 뜨겁게 사랑하고 차갑게 다루어라』</h4>
+            <p class="text-xs text-[var(--muted-foreground)]">Die Kunst über Geld nachzudenken · 1999년 집필 / 2000년 사후 출간 · 투자총서 1</p>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              코스톨라니가 80여 년의 투자 인생을 마무리하며 남긴 유작입니다. 단순한 매매 기술이 아니라
+              <strong class="text-[var(--foreground)]">‘돈에 대해 생각하는 기술’</strong>을 가르치며, 돈은 사치를 위한 우상이 아니라
+              원치 않는 일을 거부하고 자유롭게 살아가기 위한 방패라고 정의합니다.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+            <button onclick="switchTab('dog')" class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] text-left">
+              <div class="font-bold text-[var(--primary)]">① 주인과 개</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">경제 vs 주가 →</div>
+            </button>
+            <button onclick="switchTab('formula')" class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] text-left">
+              <div class="font-bold text-[var(--primary)]">② 돈 + 심리</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">추세 공식 →</div>
+            </button>
+            <button onclick="switchTab('egg')" class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] text-left">
+              <div class="font-bold text-[var(--primary)]">③ 달걀 모델</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">6단계 순환 →</div>
+            </button>
+            <button onclick="switchTab('fourg')" class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] text-left">
+              <div class="font-bold text-[var(--primary)]">④ 4G 원칙</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">성공의 4요소 →</div>
+            </button>
+            <button onclick="switchTab('speculator')" class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] text-left">
+              <div class="font-bold text-[var(--primary)]">⑤ 투기자</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">지적 전략가 →</div>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-2.5">
+              <div class="font-bold text-[var(--success)]">코스톨라니의 핵심 권고 (DO)</div>
+              <ol class="list-decimal pl-4 space-y-1.5 text-[var(--muted-foreground)] leading-relaxed">
+                <li>매입 시기라고 생각되면 어떤 종목을 살지 결정한다.</li>
+                <li>압박감에 시달리지 않도록 충분한 여유 자금으로 행동한다.</li>
+                <li>모든 일은 생각과 다르게 흘러갈 수 있음을 늘 인내로 받아들인다.</li>
+                <li>확신이 선다면 강하고 고집스럽게 버틴다.</li>
+                <li>유연하게 행동하고, 자신의 생각이 틀렸음을 인정할 줄 안다.</li>
+                <li>새로운 상황이 전개되면 미련 없이 팔고 다시 검토한다.</li>
+                <li>때때로 보유 종목 리스트를 점검하며 ‘지금 다시 살까?’를 자문한다.</li>
+                <li>대단한 가능성이 보일 때만 크게 베팅한다.</li>
+                <li>예상하지 못한 위험까지 감안해 투자 계획을 세운다.</li>
+                <li>자신이 옳더라도 이익이 생겼다고 교만해지지 않는다.</li>
+              </ol>
+            </div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-2.5">
+              <div class="font-bold text-[var(--error)]">코스톨라니의 핵심 금기 (DON'T)</div>
+              <ol class="list-decimal pl-4 space-y-1.5 text-[var(--muted-foreground)] leading-relaxed">
+                <li>추천 종목을 맹신하거나 비밀스러운 정보에 귀 기울이지 마라.</li>
+                <li>파는 사람이 왜 파는지, 사는 사람이 왜 사는지 안다고 착각하지 마라.</li>
+                <li>손실을 다시 만회하려고 무리하게 물타기하지 마라.</li>
+                <li>지나간 시세(과거 최고가)에 연연하지 마라.</li>
+                <li>주식을 사 두고 언젠가 오르기만 막연히 기다리며 잊지 마라.</li>
+                <li>시세 변화의 미세한 등락에 일희일비하지 마라.</li>
+                <li>어디서 수익을 얻거나 잃었는지 끊임없이 계산하지 마라.</li>
+                <li>단기 수익을 챙기겠다고 성급히 매도하지 마라.</li>
+                <li>정치적 선호나 반감에 의해 투자 판단이 흔들리지 마라.</li>
+                <li>이익을 봤다고 해서 겸손함을 잃고 오만해지지 마라.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--background)] border-l-4 border-[var(--primary)] text-xs leading-relaxed">
+            <strong class="text-[var(--foreground)]">대표 문장:</strong> “증권시장에서는 모든 것이 가능하다. 심지어 논리적인 것까지도.” — 단기적 비이성과 장기적 합리성을 동시에 인정해야 한다는 통찰.
+          </div>
+        </div>
+
+        <!-- Detail 2: Psychology -->
+        <div id="book-detail-psychology" class="book-detail-panel hidden fade-in space-y-5">
+          <div class="space-y-2">
+            <h4 class="text-lg font-bold">『투자는 심리게임이다』</h4>
+            <p class="text-xs text-[var(--muted-foreground)]">Kostolanys Börsenpsychologie · 1991년 출간 · 투자총서 2</p>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              코스톨라니는 증권시장을 <strong class="text-[var(--foreground)]">“인간의 심리가 숫자로 번역되는 무대”</strong>로 봅니다.
+              이 책은 왜 호재가 나와도 주가가 하락하고, 최악의 악재 속에 오히려 바닥이 형성되는지를 심리학·군중행동의 원리로 명쾌하게 해부합니다.
+            </p>
+          </div>
+
+          <!-- 5 Core Psychology Principles -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">01. 뉴스 자체보다 ‘시장의 반응’</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                뉴스가 좋은지 나쁜지보다 <strong class="text-[var(--foreground)]">그 뉴스에 주가가 어떻게 반응하는지</strong>가 훨씬 중요합니다.
+                호재에도 주가가 오르지 못한다면 매수 에너지가 이미 소진된 신호(고점)이며, 악재에도 버틴다면 매도 압력이 바닥난 신호(저점)입니다.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">02. 기정사실(Fait Accompli)의 법칙</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                누구나 아는 뉴스는 이미 가격에 반영되어 있습니다. 시장은 현재의 사실이 아니라 <strong class="text-[var(--foreground)]">미래에 대한 기대와 상상력</strong>을 사고팝니다.
+                그래서 “소문에 사고 뉴스에 팔아라”는 격언이 반복됩니다.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">03. 군중 심리와 자기강화</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                인간은 무리 속에 있을 때 안도감을 느낍니다. 주변 사람이 주식으로 돈을 벌면 불안감(FOMO)이 이성을 마비시키고,
+                폭락장이 오면 남들이 다 던진다는 이유만으로 좋은 주식을 헐값에 내던집니다.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">04. 가장 큰 적은 ‘자기 자신’</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                손실이 나면 인정하기 싫어 버티고(손실 회피), 작은 이익에는 불안해서 빨리 팔며, 내 판단을 지지하는 뉴스만 골라 읽습니다(확증 편향).
+                투자는 시장과의 싸움이자 자기 감정과의 싸움입니다.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 md:col-span-2">
+              <div class="font-bold text-[var(--primary)]">05. 소문과 추천 조언 다루는 법</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                레스토랑 웨이터가 추천하는 메뉴는 대개 빨리 처분해야 할 재고이듯, 증권가에서 요란하게 떠도는 추천 종목 역시 이미 가격이 오른 뒤 대중에게 넘기려는 경우가 많습니다.
+                항상 <strong class="text-[var(--foreground)]">“이 정보가 지금 내 귀에까지 들어온 이유는 무엇인가?”</strong>를 먼저 물어야 합니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive News Reaction Simulator -->
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-[var(--foreground)]">인터랙티브 시뮬레이터: 같은 뉴스, 다른 시장 반응</div>
+                <div class="text-xs text-[var(--muted-foreground)]">뉴스 종류와 현재 시장 국면을 조합해 코스톨라니의 해석을 확인하세요.</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="space-y-1.5">
+                <div class="font-semibold text-[var(--muted-foreground)]">1) 뉴스 유형</div>
+                <div class="flex gap-1.5">
+                  <button data-news="good" class="news-btn flex-1 py-1.5 px-2.5 rounded-lg border border-[var(--border)] font-medium">호재 발표</button>
+                  <button data-news="bad" class="news-btn flex-1 py-1.5 px-2.5 rounded-lg border border-[var(--border)] font-medium">악재 발생</button>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="font-semibold text-[var(--muted-foreground)]">2) 현재 시장 위치</div>
+                <div class="flex gap-1.5">
+                  <button data-mpos="bottom" class="mpos-btn flex-1 py-1.5 px-2.5 rounded-lg border border-[var(--border)] font-medium">바닥권 (B3/A1)</button>
+                  <button data-mpos="top" class="mpos-btn flex-1 py-1.5 px-2.5 rounded-lg border border-[var(--border)] font-medium">과열권 (A3)</button>
+                </div>
+              </div>
+            </div>
+            <div id="news-sim-result" class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--card-border)] text-xs leading-relaxed">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--background)] border-l-4 border-[var(--primary)] text-xs leading-relaxed">
+            <strong class="text-[var(--foreground)]">대표 문장:</strong> “증권시장에서는 똑같은 2+2가 4가 아니라 5-1이 된다. 그 1을 버틸 수 있는 신경(배짱)이 필요하다.”
+          </div>
+        </div>
+
+        <!-- Detail 3: Seminar -->
+        <div id="book-detail-seminar" class="book-detail-panel hidden fade-in space-y-5">
+          <div class="space-y-2">
+            <h4 class="text-lg font-bold">『실전 투자 강의』</h4>
+            <p class="text-xs text-[var(--muted-foreground)]">Kostolanys Börsenseminar · 1986년 출간 · 투자총서 3</p>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              독일에서 열린 코스톨라니의 투자 세미나를 바탕으로 엮은 실전 입문서입니다.
+              주식을 둘러싼 <strong class="text-[var(--foreground)]">금리, 채권, 통화(환율), 인플레이션, 금과 원자재</strong>가 서로 어떤 힘의 균형을 이루며 움직이는지 알기 쉽게 풀어냅니다.
+            </p>
+          </div>
+
+          <!-- 5 Core Seminar Topics -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">제1강 · 거래소의 본질</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                증권시장은 기업이 자금을 조달하고 투자자가 미래의 성장과 위험을 거래하는 장소입니다.
+                주가 변동의 원인은 복잡해 보이지만 결국 <strong class="text-[var(--foreground)]">‘사고 싶은 돈’과 ‘팔고 싶은 주식’의 힘겨루기</strong>로 압축됩니다.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">제2강 · 금리 · 채권 · 주식의 시소</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                금리가 오르면 기존 채권 가격은 떨어지고 예금 매력이 높아져 주식에서 자금이 빠져나갑니다.
+                반대로 금리 인하 국면에서는 채권 가격이 먼저 오르고, 이어 풍부해진 유동성이 주식시장으로 흘러 들어갑니다.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">제3강 · 통화와 환율의 미로</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                국경을 넘는 거대 자금은 늘 금리가 높고, 정치가 안정적이며, 신뢰받는 통화(특히 달러)로 이동합니다.
+                글로벌 주식 투자자는 기업 실적뿐 아니라 환율과 각국 중앙은행의 정책 방향을 함께 읽어야 합니다.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">제4강 · 금과 원자재에 대한 냉철한 시각</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                코스톨라니는 이자도 배당도 낳지 않는 금을 <strong class="text-[var(--foreground)]">‘죽은 자본’</strong>이라고 부르며 맹목적인 금 숭배를 경계했습니다.
+                원자재와 금은 위기 헤지나 단기 인플레이션 방어 수단일 수는 있으나, 장기적 부의 원천은 결국 생산적인 기업(주식)이라고 보았습니다.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 md:col-span-2">
+              <div class="font-bold text-[var(--primary)]">제5강 · 종목 선정보다 ‘타이밍’과 ‘매매 원칙’</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                아무리 훌륭한 기업이라도 하락장 한가운데에서는 함께 떨어집니다.
+                그는 차트 분석(기술적 분석)을 맹신하지 않았고, <strong class="text-[var(--foreground)]">거시 유동성의 전환점을 포착한 뒤 우량주를 나누어 사고 충분히 기다리는 전략</strong>을 강조했습니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Interest Rate Seesaw Explorer -->
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-[var(--foreground)]">인터랙티브 탐색기: 금리 변화에 따른 자산군 반응</div>
+                <div class="text-xs text-[var(--muted-foreground)]">중앙은행의 금리 방향을 선택해 코스톨라니가 설명한 일반적인 흐름을 살펴보세요.</div>
+              </div>
+              <div class="flex gap-1.5 text-xs">
+                <button data-rate="cut" class="rate-btn px-2.5 py-1 rounded-lg border border-[var(--border)] font-medium">금리 인하</button>
+                <button data-rate="hold" class="rate-btn px-2.5 py-1 rounded-lg border border-[var(--border)] font-medium">동결 · 안정</button>
+                <button data-rate="hike" class="rate-btn px-2.5 py-1 rounded-lg border border-[var(--border)] font-medium">금리 인상</button>
+              </div>
+            </div>
+            <div id="rate-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <!-- Populated by JS -->
+            </div>
+            <div id="rate-note" class="text-xs text-[var(--muted-foreground)] leading-relaxed pt-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--background)] border-l-4 border-[var(--primary)] text-xs leading-relaxed">
+            <strong class="text-[var(--foreground)]">대표 문장:</strong> “증권시장에서 무엇을 살 것인가를 아는 것은 중요하지만, 언제 사고 언제 팔 것인가를 아는 것은 훨씬 더 중요하다.”
+          </div>
+        </div>
+
+        <!-- Detail 4: Wisdom -->
+        <div id="book-detail-wisdom" class="book-detail-panel hidden fade-in space-y-5">
+          <div class="space-y-2">
+            <h4 class="text-lg font-bold">『돈에 대해 생각하고 또 생각하라』</h4>
+            <p class="text-xs text-[var(--muted-foreground)]">Weisheit eines Spekulanten · 1996년 출간 · 요하네스 그로스 대담집</p>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              90세에 이른 코스톨라니가 독일의 저명한 저널리스트 요하네스 그로스와 주고받은 대담을 엮은 책입니다.
+              시장의 기술을 넘어 <strong class="text-[var(--foreground)]">자본주의, 화폐, 역사적 위기, 자유, 삶의 품격</strong>에 대한 거장의 통찰이 유려하고 솔직한 대화체로 펼쳐집니다.
+            </p>
+          </div>
+
+          <!-- 5 Core Wisdom Points -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">01. 빨리 부자가 되려는 욕망의 역설</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                “어떻게 하면 빨리 부자가 되는지는 알려줄 수 없다. 하지만 빨리 가난해지는 법은 안다. 바로 빨리 부자가 되려고 애쓰는 것이다.”
+                복리와 인내를 무시한 조급함이 모든 파산의 출발점입니다.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">02. 금본위제 비판과 신용경제</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                금에 묶여 통화 공급이 경직되면 경제 성장이 질식한다고 주장했습니다.
+                전후 독일 마르크화가 금의 뒷받침 없이도 세계 최강 통화로 성장했듯, 화폐의 진짜 가치는 그 나라의 생산력과 신뢰에서 나온다고 강조했습니다.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">03. 역사는 똑같지는 않지만 운율을 탄다</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                1929년 대공황, 전후 인플레이션, 석유 파동, 1990년대 기술주 열풍까지.
+                형태와 이름은 매번 바뀌지만, 버블을 키우고 붕괴시키는 인간의 탐욕과 공포는 놀라울 만큼 똑같이 반복됩니다.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">04. 돈이 주는 가장 큰 선물: ‘독립’</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                코스톨라니에게 부는 사치나 과시가 아니라, 싫은 사람에게 억지로 고개 숙이지 않고
+                하고 싶은 공부를 하며 음악과 예술을 즐길 수 있는 정신적·시간적 자유를 뜻했습니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- Dialogue Q&A Accordion -->
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-[var(--foreground)]">대담 핵심 Q&A (질문을 눌러 펼쳐보세요)</div>
+            <div class="space-y-2 text-xs">
+              <details class="group rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3.5" open>
+                <summary class="font-semibold cursor-pointer list-none flex items-center justify-between gap-2">
+                  <span>Q. 왜 당신은 투자를 ‘과학’이 아니라 ‘예술’이라고 부릅니까?</span>
+                  <span class="text-[var(--muted-foreground)] group-open:rotate-180 transition-transform">▾</span>
+                </summary>
+                <p class="text-[var(--muted-foreground)] leading-relaxed mt-2 pt-2 border-t border-[var(--card-border)]">
+                  과학이라면 똑같은 데이터를 넣었을 때 누구나 똑같은 결과를 얻어야 합니다.
+                  하지만 주식시장은 같은 뉴스를 보고도 어떤 날은 환호하고 어떤 날은 패닉에 빠집니다.
+                  숫자 너머의 인간 심리와 시대 흐름을 읽어내는 감각이 필요하기 때문에, 투자는 오히려 음악이나 미술에 가까운 예술입니다.
+                </p>
+              </details>
+              <details class="group rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3.5">
+                <summary class="font-semibold cursor-pointer list-none flex items-center justify-between gap-2">
+                  <span>Q. 돈이 많은 사람과 없는 사람은 투기(투자)에 어떻게 접근해야 합니까?</span>
+                  <span class="text-[var(--muted-foreground)] group-open:rotate-180 transition-transform">▾</span>
+                </summary>
+                <p class="text-[var(--muted-foreground)] leading-relaxed mt-2 pt-2 border-t border-[var(--card-border)]">
+                  “돈이 많은 사람은 투기할 수 있고, 돈이 적은 사람은 투기하면 안 되며, 돈이 전혀 없는 사람은 투기해야 한다.”
+                  즉, 잃어도 삶이 무너지지 않는 자본을 가진 사람은 냉정하게 기회를 잡을 수 있지만, 어설픈 여유돈으로 무리한 빚투를 하면 가장 취약해집니다.
+                </p>
+              </details>
+              <details class="group rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3.5">
+                <summary class="font-semibold cursor-pointer list-none flex items-center justify-between gap-2">
+                  <span>Q. 실패하고 크게 잃었을 때 무엇을 배워야 합니까?</span>
+                  <span class="text-[var(--muted-foreground)] group-open:rotate-180 transition-transform">▾</span>
+                </summary>
+                <p class="text-[var(--muted-foreground)] leading-relaxed mt-2 pt-2 border-t border-[var(--card-border)]">
+                  진짜 투기자가 되려면 최소한 한두 번은 뼈아픈 손실(심지어 파산에 가까운 경험)을 겪으며 겸손을 배워야 합니다.
+                  손실을 통해 자신의 자만심과 감정적 약점을 직시하고, 살아남는 법을 익힌 사람만이 다음 사이클에서 큰 결실을 거둡니다.
+                </p>
+              </details>
+              <details class="group rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3.5">
+                <summary class="font-semibold cursor-pointer list-none flex items-center justify-between gap-2">
+                  <span>Q. 평생 시장을 지켜보며 가장 중요하게 여긴 삶의 태도는?</span>
+                  <span class="text-[var(--muted-foreground)] group-open:rotate-180 transition-transform">▾</span>
+                </summary>
+                <p class="text-[var(--muted-foreground)] leading-relaxed mt-2 pt-2 border-t border-[var(--card-border)]">
+                  호기심과 유머, 그리고 독립적인 사고입니다. 세상이 변하는 모습을 즐기듯 관찰하고,
+                  남들의 평가나 단기 시세에 휘둘리지 않으며, 돈은 끝까지 삶을 풍요롭게 하는 ‘도구’로만 남겨 두는 태도입니다.
+                </p>
+              </details>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--background)] border-l-4 border-[var(--primary)] text-xs leading-relaxed">
+            <strong class="text-[var(--foreground)]">대표 문장:</strong> “가장 큰 자산은 통장 잔고가 아니라, 언제든 ‘아니오’라고 말할 수 있는 자유다.”
+          </div>
+        </div>
       </div>
 
       <!-- Reading Roadmap -->
@@ -1801,6 +2156,135 @@
       });
     });
 
+    // -------- DETAILED BOOK READER --------
+    function selectBookTab(bookKey) {
+      document.querySelectorAll('.book-detail-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById('book-detail-' + bookKey);
+      if (panel) panel.classList.remove('hidden');
+
+      document.querySelectorAll('.book-subtab').forEach(btn => {
+        const active = btn.dataset.bookTab === bookKey;
+        btn.classList.toggle('bg-[var(--primary)]', active);
+        btn.classList.toggle('text-[var(--primary-foreground)]', active);
+        btn.classList.toggle('border-[var(--primary)]', active);
+        btn.classList.toggle('bg-[var(--background)]', !active);
+        btn.classList.toggle('text-[var(--muted-foreground)]', !active);
+      });
+    }
+
+    function openBookDetail(bookKey) {
+      selectBookTab(bookKey);
+      const sec = document.getElementById('book-detail-section');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.querySelectorAll('.book-subtab').forEach(btn => {
+      btn.addEventListener('click', () => selectBookTab(btn.dataset.bookTab));
+    });
+
+    // -------- PSYCHOLOGY: NEWS REACTION SIMULATOR --------
+    let simNews = 'bad';
+    let simMpos = 'bottom';
+
+    const newsSimMap = {
+      'good_bottom': {
+        label: '강한 반등 신호 (상승 출발 가능성)',
+        color: 'var(--success)',
+        desc: '비관론이 팽배하던 바닥권에서 호재가 나오면, 이미 주식을 팔아치운 매도세가 거의 없어 작은 매수세에도 주가가 빠르게 반응하며 상승 추세(A1→A2)로 전환하기 쉽습니다.'
+      },
+      'bad_bottom': {
+        label: '바닥 다지기 신호 (매도 압력 소진 점검)',
+        color: 'var(--primary)',
+        desc: '최악의 악재가 나왔는데도 주가가 크게 떨어지지 않거나 곧바로 회복한다면, 이미 모든 악재가 가격에 반영되고 소신파가 물량을 받아내고 있다는 강력한 신호입니다.'
+      },
+      'good_top': {
+        label: '기정사실의 함정 (호재에도 둔감하면 고점 경고)',
+        color: 'var(--warning)',
+        desc: '과열권에서는 좋은 뉴스가 이미 가격에 다 반영되어 있습니다. 큰 호재가 발표되었는데도 주가가 오르지 못하거나 오히려 하락한다면 매수 에너지가 고갈된 신호(A3→B1)로 봅니다.'
+      },
+      'bad_top': {
+        label: '급락 전환 위험 (패닉 투매 촉발)',
+        color: 'var(--error)',
+        desc: '대중이 낙관에 취해 있을 때 예상치 못한 악재가 터지면, 빚을 내거나 뒤늦게 뛰어든 부화뇌동파가 공포에 질려 일시에 매도하며 급격한 하락 국면(B1→B2)으로 이어지기 쉽습니다.'
+      }
+    };
+
+    function renderNewsSim() {
+      document.querySelectorAll('.news-btn').forEach(b => {
+        const active = b.dataset.news === simNews;
+        b.classList.toggle('bg-[var(--primary)]', active);
+        b.classList.toggle('text-[var(--primary-foreground)]', active);
+        b.classList.toggle('bg-[var(--card)]', !active);
+      });
+      document.querySelectorAll('.mpos-btn').forEach(b => {
+        const active = b.dataset.mpos === simMpos;
+        b.classList.toggle('bg-[var(--primary)]', active);
+        b.classList.toggle('text-[var(--primary-foreground)]', active);
+        b.classList.toggle('bg-[var(--card)]', !active);
+      });
+      const r = newsSimMap[`${simNews}_${simMpos}`];
+      document.getElementById('news-sim-result').innerHTML = `
+        <div class="font-bold mb-1" style="color:${r.color}">${r.label}</div>
+        <div class="text-[var(--muted-foreground)]">${r.desc}</div>
+      `;
+    }
+
+    document.querySelectorAll('.news-btn').forEach(b => b.addEventListener('click', () => { simNews = b.dataset.news; renderNewsSim(); }));
+    document.querySelectorAll('.mpos-btn').forEach(b => b.addEventListener('click', () => { simMpos = b.dataset.mpos; renderNewsSim(); }));
+
+    // -------- SEMINAR: INTEREST RATE SEESAW EXPLORER --------
+    let currentRate = 'cut';
+    const rateData = {
+      cut: {
+        assets: [
+          { name: '채권 가격', state: '▲ 강세 (선반영)', color: 'var(--success)', note: '금리 하락 시 기존 고금리 채권 가치 상승' },
+          { name: '주식 시장', state: '▲ 유동성 우호', color: 'var(--success)', note: '예금 매력 저하로 주식 자금 유입' },
+          { name: '현금 · 예금', state: '▼ 매력 하락', color: 'var(--error)', note: '이자 수익 감소로 장기 보유 불리' },
+          { name: '금 · 원자재', state: '● 완만/변동', color: 'var(--warning)', note: '실질금리 하락 시 단기 반등 여지' }
+        ],
+        note: '코스톨라니의 조언: 금리 인하가 시작될 때 가장 먼저 반응하는 자산은 채권이며, 이후 유동성이 주식시장으로 확산됩니다.'
+      },
+      hold: {
+        assets: [
+          { name: '채권 가격', state: '● 박스권 횡보', color: 'var(--muted-foreground)', note: '물가와 차기 정책 신호에 따라 등락' },
+          { name: '주식 시장', state: '● 실적 장세', color: 'var(--primary)', note: '유동성보다 기업 이익과 심리 영향 확대' },
+          { name: '현금 · 예금', state: '● 중립', color: 'var(--muted-foreground)', note: '안정적 이자 확보, 기회 대기용' },
+          { name: '금 · 원자재', state: '● 수급 중심', color: 'var(--muted-foreground)', note: '거시 정책보다 지정학·실물 수급 반응' }
+        ],
+        note: '코스톨라니의 조언: 금리가 안정된 구간에서는 ‘주인(실물 경제)’의 걸음걸이와 기업 실적 흐름을 차분히 점검합니다.'
+      },
+      hike: {
+        assets: [
+          { name: '채권 가격', state: '▼ 약세 압력', color: 'var(--error)', note: '신규 금리 상승으로 기존 채권 가격 하락' },
+          { name: '주식 시장', state: '▼ 유동성 부담', color: 'var(--error)', note: '차입 비용 증가와 안전자산 쏠림' },
+          { name: '현금 · 예금', state: '▲ 매력 상승', color: 'var(--success)', note: '위험 부담 없이 높은 이자 수취 가능' },
+          { name: '금 · 원자재', state: '▼ 할인 압력', color: 'var(--warning)', note: '이자 없는 자산의 기회비용 상승' }
+        ],
+        note: '코스톨라니의 조언: 중앙은행이 인플레이션을 잡으려 긴축할 때는 ‘연료(돈)’가 마르므로 무리한 매수를 자제하고 인내합니다.'
+      }
+    };
+
+    function renderRate(mode) {
+      currentRate = mode;
+      document.querySelectorAll('.rate-btn').forEach(b => {
+        const active = b.dataset.rate === mode;
+        b.classList.toggle('bg-[var(--primary)]', active);
+        b.classList.toggle('text-[var(--primary-foreground)]', active);
+        b.classList.toggle('bg-[var(--card)]', !active);
+      });
+      const d = rateData[mode];
+      document.getElementById('rate-grid').innerHTML = d.assets.map(a => `
+        <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] space-y-1">
+          <div class="font-bold text-[var(--foreground)]">${a.name}</div>
+          <div class="font-semibold" style="color:${a.color}">${a.state}</div>
+          <div class="text-[var(--muted-foreground)] leading-snug">${a.note}</div>
+        </div>
+      `).join('');
+      document.getElementById('rate-note').textContent = d.note;
+    }
+
+    document.querySelectorAll('.rate-btn').forEach(b => b.addEventListener('click', () => renderRate(b.dataset.rate)));
+
     // -------- INIT --------
     switchTab('overview');
     renderDogChart();
@@ -1808,6 +2292,9 @@
     renderEgg('A1');
     render4G();
     renderQuiz();
+    selectBookTab('psychology');
+    renderNewsSim();
+    renderRate('cut');
   </script>
 </body>
 </html>
