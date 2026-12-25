@@ -128,6 +128,9 @@
         <button data-tab="quiz" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border border-transparent">
           자가 점검
         </button>
+        <button data-tab="books" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border border-transparent">
+          다른 저서
+        </button>
       </nav>
     </div>
   </header>
@@ -291,6 +294,20 @@
             <div class="text-[var(--muted-foreground)] mt-1">도박꾼이 아닌 지적인 투기자로 행동한다</div>
           </div>
         </div>
+      </div>
+
+      <!-- Other Books CTA Banner -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-xs font-bold text-[var(--primary)]">더 읽어보기 · 코스톨라니 서재</div>
+          <h3 class="text-sm font-bold">코스톨라니의 다른 대표 저서도 함께 살펴보세요</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            『투자는 심리게임이다』, 『실전 투자 강의』, 『돈에 대해 생각하고 또 생각하라』 등 투자총서 3부작과 주요 저서 연표를 정리했습니다.
+          </p>
+        </div>
+        <button onclick="switchTab('books')" class="shrink-0 px-4 py-2 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity">
+          다른 저서 보기 →
+        </button>
       </div>
     </section>
 
@@ -1001,16 +1018,259 @@
         <!-- Populated by JS -->
       </div>
     </section>
+
+    <!-- TAB 7: OTHER BOOKS -->
+    <section id="tab-books" class="tab-panel hidden fade-in space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-[var(--primary)]">코스톨라니 서재</span>
+        <h2 class="text-xl sm:text-2xl font-bold">코스톨라니의 다른 주요 저서</h2>
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          유작 『돈, 뜨겁게 사랑하고 차갑게 다루어라』와 함께 한국에서 <strong class="text-[var(--foreground)]">‘코스톨라니 투자총서 3부작’</strong>으로 사랑받는 대표작과
+          노년의 지혜를 담은 대담집, 그리고 40년간의 주요 저서 연표를 주제별로 정리했습니다.
+        </p>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <button data-book-filter="all" class="book-filter px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">전체 보기 (4권)</button>
+        <button data-book-filter="core" class="book-filter px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium">철학 · 입문</button>
+        <button data-book-filter="psychology" class="book-filter px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium">시장 심리</button>
+        <button data-book-filter="practice" class="book-filter px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium">실전 · 자산</button>
+        <button data-book-filter="dialogue" class="book-filter px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium">지혜 · 대담</button>
+      </div>
+
+      <!-- Major Books Grid -->
+      <div id="books-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Book 1 -->
+        <article data-book-cat="core" class="book-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-1">
+                <span class="inline-block text-xs font-bold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">투자총서 1 · 유작</span>
+                <h3 class="text-base font-bold leading-snug">돈, 뜨겁게 사랑하고 차갑게 다루어라</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">원제: Die Kunst über Geld nachzudenken (1999 집필 / 2000 출간)</p>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              코스톨라니가 세상을 떠나기 직전까지 집필한 투자 인생 총결산서입니다.
+              돈을 향한 열정과 자유·독립의 철학, 그리고 시대가 변해도 통하는 시장의 본질을 가장 압축적으로 담고 있습니다.
+            </p>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 text-xs">
+              <div class="font-semibold text-[var(--foreground)]">핵심 내용</div>
+              <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+                <li>주인과 개의 비유, 돈(유동성) + 심리 = 추세</li>
+                <li>코스톨라니의 달걀 6단계 순환 모델</li>
+                <li>성공 투자의 4G 원칙과 지적인 투기자의 태도</li>
+              </ul>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)] text-xs">
+            <span class="text-[var(--muted-foreground)]">추천: 입문자 ~ 베테랑 필독</span>
+            <button onclick="switchTab('overview')" class="font-medium text-[var(--link)] hover:underline">5대 개념 복습 →</button>
+          </div>
+        </article>
+
+        <!-- Book 2 -->
+        <article data-book-cat="psychology" class="book-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <span class="inline-block text-xs font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">투자총서 2 · 심리 집중</span>
+              <h3 class="text-base font-bold leading-snug">투자는 심리게임이다</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">원제: Kostolanys Börsenpsychologie (1991)</p>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              주가가 왜 숫자와 펀더멘털만으로 움직이지 않는지를 ‘증권시장 심리학’의 관점에서 깊게 파헤친 책입니다.
+              시장 참여자들의 탐욕·공포·군중 심리와 소문이 어떻게 과열과 폭락을 만들어내는지 생생한 사례로 보여줍니다.
+            </p>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 text-xs">
+              <div class="font-semibold text-[var(--foreground)]">핵심 내용</div>
+              <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+                <li>뉴스 자체보다 <strong class="text-[var(--foreground)]">뉴스에 대한 시장의 반응</strong>을 읽는 법</li>
+                <li>대중이 모두 알고 있는 정보는 이미 주가에 반영되어 있음</li>
+                <li>소신파의 독립적 사고와 자기 감정을 통제하는 훈련</li>
+              </ul>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)] text-xs">
+            <span class="text-[var(--muted-foreground)]">추천: 뉴스·차트에 쉽게 흔들리는 독자</span>
+            <button onclick="switchTab('formula')" class="font-medium text-[var(--link)] hover:underline">심리 매트릭스 →</button>
+          </div>
+        </article>
+
+        <!-- Book 3 -->
+        <article data-book-cat="practice" class="book-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <span class="inline-block text-xs font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">투자총서 3 · 실전 강의</span>
+              <h3 class="text-base font-bold leading-snug">실전 투자 강의</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">원제: Kostolanys Börsenseminar (1986)</p>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              코스톨라니가 직접 진행한 세미나처럼 증권거래소의 작동 원리와 실전 매매의 핵심을 차근차근 풀어낸 입문·실전서입니다.
+              주식뿐 아니라 채권, 금리, 외환(달러), 금·원자재가 서로 어떻게 영향을 주고받는지 입체적으로 설명합니다.
+            </p>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 text-xs">
+              <div class="font-semibold text-[var(--foreground)]">핵심 내용</div>
+              <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+                <li>금리·인플레이션 변화에 따른 채권과 주식의 시소 관계</li>
+                <li>통화(환율) 흐름과 원자재·금 투자에 대한 냉철한 시각</li>
+                <li>무엇을 살지보다 ‘언제 사고, 언제 팔 것인가’의 실전 원칙</li>
+              </ul>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)] text-xs">
+            <span class="text-[var(--muted-foreground)]">추천: 자산군 간 연결 고리를 알고 싶은 독자</span>
+            <button onclick="switchTab('egg')" class="font-medium text-[var(--link)] hover:underline">달걀 사이클 →</button>
+          </div>
+        </article>
+
+        <!-- Book 4 -->
+        <article data-book-cat="dialogue" class="book-card bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <span class="inline-block text-xs font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">대담집 · 통찰</span>
+              <h3 class="text-base font-bold leading-snug">돈에 대해 생각하고 또 생각하라</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">원제: Weisheit eines Spekulanten (1996, 요하네스 그로스 대담)</p>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              저널리스트 요하네스 그로스와 90세의 코스톨라니가 주고받은 대담을 엮은 책입니다.
+              시장 기법을 넘어 자본주의, 경제 위기의 역사, 부(富)와 행복, 독립적인 삶의 태도에 대한 노년의 지혜가 날카롭고 유머러스하게 담겨 있습니다.
+            </p>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 text-xs">
+              <div class="font-semibold text-[var(--foreground)]">핵심 내용</div>
+              <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
+                <li>“빨리 부자가 되려 하면 빨리 가난해진다”는 경고</li>
+                <li>금본위제 비판과 화폐·신용경제에 대한 통찰</li>
+                <li>돈을 목적으로 삼지 않고 자유의 수단으로 다루는 철학</li>
+              </ul>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)] text-xs">
+            <span class="text-[var(--muted-foreground)]">추천: 투자 철학과 인생관을 다지고 싶은 독자</span>
+            <button onclick="switchTab('speculator')" class="font-medium text-[var(--link)] hover:underline">투기자의 정의 →</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Reading Roadmap -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+        <h3 class="text-sm font-bold">추천 독서 순서 (입문 → 심화)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">STEP 1 · 큰 그림 잡기</div>
+            <div class="font-semibold text-[var(--foreground)]">『돈, 뜨겁게 사랑하고 차갑게 다루어라』</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              가장 잘 압축된 유작으로 주인과 개, 달걀 모델, 4G 원칙 등 코스톨라니 세계관의 뼈대를 먼저 세웁니다.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">STEP 2 · 심리 & 실전 확장</div>
+            <div class="font-semibold text-[var(--foreground)]">『투자는 심리게임이다』 → 『실전 투자 강의』</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              시장 심리의 함정을 피해 가는 법을 익힌 뒤, 금리·채권·환율·원자재를 아우르는 실전 감각으로 확장합니다.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">STEP 3 · 철학적 완성</div>
+            <div class="font-semibold text-[var(--foreground)]">『돈에 대해 생각하고 또 생각하라』</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              대담 형식으로 돈·자유·역사에 대한 시야를 넓히며 자신만의 투자 원칙을 단단하게 다듬습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bibliography Timeline -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold">그 외 주요 저서 연표 (독일어/프랑스어 원작 기준)</h3>
+          <span class="text-xs text-[var(--muted-foreground)]">1960–2000 주요 대표작</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[560px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-semibold w-16">연도</th>
+                <th class="py-2 pr-3 font-semibold">원제</th>
+                <th class="py-2 pr-3 font-semibold">한국어판 / 주제</th>
+                <th class="py-2 font-semibold">한 줄 특징</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              <tr>
+                <td class="py-2.5 pr-3 font-mono font-bold">1960</td>
+                <td class="py-2.5 pr-3 italic">Si la Bourse m’était contée<br /><span class="not-italic text-[var(--muted-foreground)]">(독일어판: Das ist die Börse, 1961)</span></td>
+                <td class="py-2.5 pr-3">이것이 증권시장이다</td>
+                <td class="py-2.5 text-[var(--muted-foreground)]">증권거래소의 본질과 초기 투자 일화를 풀어낸 고전</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-mono font-bold">1972</td>
+                <td class="py-2.5 pr-3 italic">Geld, das große Abenteuer</td>
+                <td class="py-2.5 pr-3">돈, 그 위대한 모험</td>
+                <td class="py-2.5 text-[var(--muted-foreground)]">유럽·미국 시장을 넘나든 파란만장한 투자 회고</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-mono font-bold">1986</td>
+                <td class="py-2.5 pr-3 italic">Kostolanys Börsenseminar</td>
+                <td class="py-2.5 pr-3 font-medium text-[var(--foreground)]">실전 투자 강의</td>
+                <td class="py-2.5 text-[var(--muted-foreground)]">주식·채권·금리·통화를 아우르는 세미나식 강의</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-mono font-bold">1987</td>
+                <td class="py-2.5 pr-3 italic">… und was macht der Dollar?</td>
+                <td class="py-2.5 pr-3">통화 · 달러 투기 미로</td>
+                <td class="py-2.5 text-[var(--muted-foreground)]">환율 변동과 달러 패권에 대한 거시적 분석</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-mono font-bold">1991</td>
+                <td class="py-2.5 pr-3 italic">Kostolanys Börsenpsychologie</td>
+                <td class="py-2.5 pr-3 font-medium text-[var(--foreground)]">투자는 심리게임이다</td>
+                <td class="py-2.5 text-[var(--muted-foreground)]">대중 심리와 역발상 투자 원리를 집중 조명</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-mono font-bold">1991</td>
+                <td class="py-2.5 pr-3 italic">Kostolanys beste Geldgeschichten</td>
+                <td class="py-2.5 pr-3">돈과 시장의 에피소드</td>
+                <td class="py-2.5 text-[var(--muted-foreground)]">수십 년 실전 경험 속 흥미로운 성공·실패담 모음</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-mono font-bold">1996</td>
+                <td class="py-2.5 pr-3 italic">Weisheit eines Spekulanten</td>
+                <td class="py-2.5 pr-3 font-medium text-[var(--foreground)]">돈에 대해 생각하고 또 생각하라</td>
+                <td class="py-2.5 text-[var(--muted-foreground)]">요하네스 그로스와의 대담으로 정리한 인생과 부의 지혜</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-mono font-bold">1998</td>
+                <td class="py-2.5 pr-3 italic">Kostolanys beste Tips für Geldanleger</td>
+                <td class="py-2.5 pr-3">투자자를 위한 핵심 조언</td>
+                <td class="py-2.5 text-[var(--muted-foreground)]">개인 투자자가 자주 하는 실수와 원칙 정리</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-mono font-bold">2000</td>
+                <td class="py-2.5 pr-3 italic">Die Kunst über Geld nachzudenken</td>
+                <td class="py-2.5 pr-3 font-medium text-[var(--foreground)]">돈, 뜨겁게 사랑하고 차갑게 다루어라</td>
+                <td class="py-2.5 text-[var(--muted-foreground)]">사후 출간된 대표 유작, 5대 핵심 개념의 집대성</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="flex justify-between pt-2">
+        <button onclick="switchTab('quiz')" class="px-4 py-2 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]">← 이전: 자가 점검</button>
+        <button onclick="switchTab('overview')" class="px-4 py-2 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">개요로 돌아가기 →</button>
+      </div>
+    </section>
   </main>
 
   <footer class="max-w-5xl mx-auto px-4 sm:px-6 pb-8 pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
-    <span>『돈, 뜨겁게 사랑하고 차갑게 다루어라』 핵심 개념 정리</span>
+    <span>『돈, 뜨겁게 사랑하고 차갑게 다루어라』 핵심 개념 및 저서 정리</span>
     <span>교육용 참고 자료 · 투자 권유가 아닙니다.</span>
   </footer>
 
   <script>
     // -------- TAB SWITCHING --------
-    const tabs = ['overview', 'dog', 'formula', 'egg', 'fourg', 'speculator', 'quiz'];
+    const tabs = ['overview', 'dog', 'formula', 'egg', 'fourg', 'speculator', 'quiz', 'books'];
 
     function switchTab(tabId) {
       if (!tabs.includes(tabId)) return;
@@ -1523,6 +1783,23 @@
       quizAnswers = {};
       renderQuiz();
     }
+
+    // -------- OTHER BOOKS FILTER --------
+    document.querySelectorAll('.book-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.bookFilter;
+        document.querySelectorAll('.book-filter').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('bg-[var(--primary)]', active);
+          b.classList.toggle('text-[var(--primary-foreground)]', active);
+          b.classList.toggle('bg-[var(--card)]', !active);
+          b.classList.toggle('text-[var(--muted-foreground)]', !active);
+        });
+        document.querySelectorAll('.book-card').forEach(card => {
+          card.classList.toggle('hidden', f !== 'all' && card.dataset.bookCat !== f);
+        });
+      });
+    });
 
     // -------- INIT --------
     switchTab('overview');
