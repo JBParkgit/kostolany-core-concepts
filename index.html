@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>코스톨라니의 5대 핵심 개념 — 돈, 뜨겁게 사랑하고 차갑게 다루어라</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --primary: #1d4ed8;
+      --primary-foreground: #ffffff;
+      --secondary: #eff6ff;
+      --secondary-foreground: #1e3a8a;
+      --accent: #2563eb;
+      --link: #1d4ed8;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+      --chart-1: #1d4ed8;
+      --chart-2: #ea580c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --content: #0f172a;
+        --card: #111827;
+        --sidebar: #1e293b;
+        --border: #1f2937;
+        --card-border: #273244;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --primary: #3b82f6;
+        --primary-foreground: #0b1120;
+        --secondary: #1e293b;
+        --secondary-foreground: #dbeafe;
+        --accent: #60a5fa;
+        --link: #60a5fa;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #60a5fa;
+        --chart-2: #fb923c;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .egg-node {
+      transition: transform 0.18s ease, opacity 0.18s ease;
+      cursor: pointer;
+    }
+    .egg-node:hover {
+      opacity: 0.92;
+    }
+    input[type="range"] {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-30 bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-3 pb-2">
+      <div class="flex items-start sm:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shrink-0">K</span>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">
+              코스톨라니의 5대 핵심 개념
+            </h1>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate">
+            『돈, 뜨겁게 사랑하고 차갑게 다루어라』 핵심 정리 가이드
+          </p>
+        </div>
+        <div class="hidden sm:flex items-center gap-2 text-xs text-[var(--muted-foreground)] shrink-0">
+          <span class="px-2 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]">André Kostolany (1906–1999)</span>
+        </div>
+      </div>
+
+      <!-- Tab Navigation -->
+      <nav aria-label="개념 탐색" class="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        <button data-tab="overview" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border border-transparent">
+          개요
+        </button>
+        <button data-tab="dog" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border border-transparent">
+          ① 주인과 개
+        </button>
+        <button data-tab="formula" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border border-transparent">
+          ② 돈 + 심리
+        </button>
+        <button data-tab="egg" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border border-transparent">
+          ③ 달걀 모델
+        </button>
+        <button data-tab="fourg" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border border-transparent">
+          ④ 4G 원칙
+        </button>
+        <button data-tab="speculator" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border border-transparent">
+          ⑤ 투기자의 정의
+        </button>
+        <button data-tab="quiz" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border border-transparent">
+          자가 점검
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+    <!-- TAB 0: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel fade-in space-y-6">
+      <!-- Hero Card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 space-y-5">
+        <div class="space-y-2">
+          <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+            투자 고전 핵심 요약
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold leading-snug">
+            돈은 뜨겁게 사랑하되,<br class="hidden sm:block" /> 차갑게 다루어라.
+          </h2>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-3xl">
+            유럽의 전설적인 투자자 앙드레 코스톨라니는 80년 가까운 실전 경험을 통해 주식시장이 단순한 수학 공식이 아니라
+            <strong class="text-[var(--foreground)]">유동성(돈)</strong>과 <strong class="text-[var(--foreground)]">인간 심리</strong>가
+            빚어내는 예술임을 설파했습니다. 이 사이트는 책의 5가지 핵심 개념을 원리·시각화·실전 적용으로 나누어 깊이 있게 정리합니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[var(--border)]">
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">저자</div>
+            <div class="text-sm font-semibold mt-0.5">앙드레 코스톨라니</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">원제</div>
+            <div class="text-xs font-semibold mt-1 leading-tight">Die Kunst über Geld nachzudenken</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">핵심 관점</div>
+            <div class="text-sm font-semibold mt-0.5">거시 · 심리 · 역발상</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">핵심 구성</div>
+            <div class="text-sm font-semibold mt-0.5">5대 개념 + 퀴즈</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Concepts Cards -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold">5가지 핵심 개념 한눈에 보기</h3>
+          <span class="text-xs text-[var(--muted-foreground)]">카드를 클릭해 상세 설명 보기</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <button onclick="switchTab('dog')" class="text-left group bg-[var(--card)] hover:border-[var(--primary)] border border-[var(--border)] rounded-xl p-5 transition-colors flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">01</span>
+                <span class="text-xs text-[var(--muted-foreground)] group-hover:text-[var(--foreground)] transition-colors">상세 보기 →</span>
+              </div>
+              <h4 class="text-base font-bold">주인과 개의 비유</h4>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                주인(경제)은 천천히 걷고, 개(주식시장)는 앞뒤로 뛰어다닙니다. 단기 변동성과 장기 수렴의 원리를 시뮬레이션으로 확인합니다.
+              </p>
+            </div>
+            <div class="text-xs font-medium text-[var(--link)]">키워드: 펀더멘털 · 괴리 · 수렴</div>
+          </button>
+
+          <button onclick="switchTab('formula')" class="text-left group bg-[var(--card)] hover:border-[var(--primary)] border border-[var(--border)] rounded-xl p-5 transition-colors flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">02</span>
+                <span class="text-xs text-[var(--muted-foreground)] group-hover:text-[var(--foreground)] transition-colors">상세 보기 →</span>
+              </div>
+              <h4 class="text-base font-bold">돈(유동성) + 심리 = 추세</h4>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                시장의 방향을 결정하는 두 축인 유동성과 대중 심리의 조합을 매트릭스로 조작하며 상승·하락·전환 국면을 이해합니다.
+              </p>
+            </div>
+            <div class="text-xs font-medium text-[var(--link)]">키워드: 금리 · 통화량 · 대중 심리</div>
+          </button>
+
+          <button onclick="switchTab('egg')" class="text-left group bg-[var(--card)] hover:border-[var(--primary)] border border-[var(--border)] rounded-xl p-5 transition-colors flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">03</span>
+                <span class="text-xs text-[var(--muted-foreground)] group-hover:text-[var(--foreground)] transition-colors">상세 보기 →</span>
+              </div>
+              <h4 class="text-base font-bold">코스톨라니의 달걀</h4>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                상승과 하락의 6단계 순환 속에서 소신파(강한 손)와 부화뇌동파(약한 손) 사이로 주식이 이동하는 원리를 살펴봅니다.
+              </p>
+            </div>
+            <div class="text-xs font-medium text-[var(--link)]">키워드: 사이클 · 거래량 · 소신파</div>
+          </button>
+
+          <button onclick="switchTab('fourg')" class="text-left group bg-[var(--card)] hover:border-[var(--primary)] border border-[var(--border)] rounded-xl p-5 transition-colors flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">04</span>
+                <span class="text-xs text-[var(--muted-foreground)] group-hover:text-[var(--foreground)] transition-colors">상세 보기 →</span>
+              </div>
+              <h4 class="text-base font-bold">성공 투자의 4요소 (4G)</h4>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                돈(Geld), 생각(Gedanken), 인내(Geduld), 행운(Glück)이 왜 모두 갖춰져야 하는지 알아보고 나의 준비도를 점검합니다.
+              </p>
+            </div>
+            <div class="text-xs font-medium text-[var(--link)]">키워드: 여유 자금 · 통찰 · 수면제</div>
+          </button>
+
+          <button onclick="switchTab('speculator')" class="text-left group bg-[var(--card)] hover:border-[var(--primary)] border border-[var(--border)] rounded-xl p-5 transition-colors flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">05</span>
+                <span class="text-xs text-[var(--muted-foreground)] group-hover:text-[var(--foreground)] transition-colors">상세 보기 →</span>
+              </div>
+              <h4 class="text-base font-bold">‘투기자’의 정의</h4>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                도박꾼, 단순 투자자, 지적인 전략가로서의 투기자를 비교하며 코스톨라니가 추구한 시장 참여자의 태도를 정리합니다.
+              </p>
+            </div>
+            <div class="text-xs font-medium text-[var(--link)]">키워드: 전략가 · 역발상 · 독립심</div>
+          </button>
+
+          <button onclick="switchTab('quiz')" class="text-left group bg-[var(--card)] hover:border-[var(--accent)] border border-[var(--border)] rounded-xl p-5 transition-colors flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">CHECK</span>
+                <span class="text-xs text-[var(--muted-foreground)] group-hover:text-[var(--foreground)] transition-colors">도전하기 →</span>
+              </div>
+              <h4 class="text-base font-bold">5문항 자가 점검 퀴즈</h4>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                각 핵심 개념을 제대로 이해했는지 5개의 상황형 질문으로 점검하고, 코스톨라니의 해설을 바로 확인해 보세요.
+              </p>
+            </div>
+            <div class="text-xs font-medium text-[var(--link)]">학습 확인 · 해설 포함</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- How they connect -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <h3 class="text-sm font-bold">다섯 개념은 하나의 투자 시스템으로 연결됩니다</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-bold text-[var(--primary)]">1. 시장의 본질</div>
+            <div class="text-[var(--muted-foreground)] mt-1">주인(경제)과 개(주가)의 괴리를 인식한다</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-bold text-[var(--primary)]">2. 추세의 동력</div>
+            <div class="text-[var(--muted-foreground)] mt-1">유동성과 심리로 방향을 읽는다</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-bold text-[var(--primary)]">3. 현재의 위치</div>
+            <div class="text-[var(--muted-foreground)] mt-1">달걀 사이클에서 매수·매도 구역을 찾는다</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-bold text-[var(--primary)]">4. 실행의 조건</div>
+            <div class="text-[var(--muted-foreground)] mt-1">4G 원칙으로 버틸 체력을 갖춘다</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-bold text-[var(--primary)]">5. 투자자 정체성</div>
+            <div class="text-[var(--muted-foreground)] mt-1">도박꾼이 아닌 지적인 투기자로 행동한다</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: DOG AND OWNER -->
+    <section id="tab-dog" class="tab-panel hidden fade-in space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-[var(--primary)]">핵심 개념 01</span>
+        <h2 class="text-xl sm:text-2xl font-bold">주인과 개의 비유 (경제와 주식시장의 관계)</h2>
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          “주인이 개를 데리고 산책을 할 때, 개는 주인보다 앞서가기도 하고 뒤처지기도 하며 이리저리 뛰어다닌다.
+          하지만 결국 둘은 같은 목적지에 도착한다.”
+        </p>
+      </div>
+
+      <!-- Interactive Simulation -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold">산책 시뮬레이션: 주인(경제) vs 개(주식시장)</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">시장 심리의 강도와 시나리오를 조절해 괴리와 수렴을 확인해 보세요.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-dog-preset="normal" class="dog-preset px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]">평온한 장</button>
+            <button data-dog-preset="bubble" class="dog-preset px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]">과열 버블</button>
+            <button data-dog-preset="panic" class="dog-preset px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]">공포 패닉</button>
+          </div>
+        </div>
+
+        <!-- SVG Chart -->
+        <div class="w-full overflow-x-auto bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-3">
+          <svg id="dog-svg" viewBox="0 0 700 260" class="w-full min-w-[480px] h-auto" role="img" aria-label="주인과 개 그래프">
+            <!-- Grid lines drawn by JS -->
+          </svg>
+        </div>
+
+        <!-- Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <label class="space-y-1.5 block">
+            <div class="flex justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">시장 변동성 (목줄 길이)</span>
+              <span id="dog-vol-label" class="font-mono font-semibold">보통 (35)</span>
+            </div>
+            <input id="dog-vol" type="range" min="10" max="80" value="35" class="w-full accent-[var(--primary)]" />
+          </label>
+
+          <label class="space-y-1.5 block">
+            <div class="flex justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">현재 관찰 시점</span>
+              <span id="dog-time-label" class="font-mono font-semibold">6개월 차</span>
+            </div>
+            <input id="dog-time" type="range" min="0" max="100" value="50" class="w-full accent-[var(--primary)]" />
+          </label>
+        </div>
+
+        <!-- Dynamic Status Callout -->
+        <div id="dog-status" class="rounded-xl p-3.5 bg-[var(--background)] border border-[var(--card-border)] text-xs leading-relaxed">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Detailed Explanation Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2.5">
+          <h3 class="text-sm font-bold flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--chart-1)"></span>
+            주인 = 실물 경제 (펀더멘털)
+          </h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            기업의 장기 이익, 생산성, 기술 혁신, 인구와 GDP 성장률처럼 천천히 하지만 분명한 방향을 갖고 움직이는 거대한 흐름입니다.
+            주인은 갑자기 전력 질주하거나 제자리에서 기절하지 않고, 꾸준한 보폭으로 앞으로 나아갑니다.
+          </p>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2.5">
+          <h3 class="text-sm font-bold flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--chart-2)"></span>
+            개 = 주식시장 (가격 변동)
+          </h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            뉴스, 금리 변화, 전쟁 소문, 투자자들의 탐욕과 공포에 반응해 쉴 새 없이 뛰는 존재입니다.
+            경제 성장 속도보다 훨씬 빨리 달려 올라가기도(버블), 지나치게 겁을 먹고 뒤로 물러서기도(폭락) 합니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- Deep Dive Points -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+        <h3 class="text-sm font-bold">이 비유에서 반드시 얻어야 할 3가지 통찰</h3>
+        <div class="space-y-2.5 text-xs leading-relaxed">
+          <div class="flex gap-3 p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <span class="font-bold text-[var(--primary)] shrink-0">01</span>
+            <div>
+              <strong class="text-[var(--foreground)]">단기 괴리는 정상이자 기회입니다.</strong>
+              <span class="text-[var(--muted-foreground)]"> 경기가 좋아 보이는데 주가가 빠지거나, 불황인데 주가가 먼저 오르는 일은 늘 발생합니다. 이를 이상 현상으로 보고 당황하기보다 개가 어디쯤 있는지 판단하는 신호로 써야 합니다.</span>
+            </div>
+          </div>
+          <div class="flex gap-3 p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <span class="font-bold text-[var(--primary)] shrink-0">02</span>
+            <div>
+              <strong class="text-[var(--foreground)]">목줄은 결국 팽팽해집니다.</strong>
+              <span class="text-[var(--muted-foreground)]"> 아무리 강한 유행이나 공포라도 무한정 이어질 수는 없습니다. 이익이 뒷받침되지 않는 과열은 결국 식고, 펀더멘털이 살아 있는 과도한 하락은 결국 되돌려집니다.</span>
+            </div>
+          </div>
+          <div class="flex gap-3 p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+            <span class="font-bold text-[var(--primary)] shrink-0">03</span>
+            <div>
+              <strong class="text-[var(--foreground)]">시간이 길수록 ‘주인’의 방향이 중요합니다.</strong>
+              <span class="text-[var(--muted-foreground)]"> 단기 트레이딩은 개의 움직임을 맞히려는 어려운 게임이지만, 장기 투자는 주인이 앞으로 걸어가는 속도와 방향을 확인하고 동행하는 전략입니다.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between pt-2">
+        <button onclick="switchTab('overview')" class="px-4 py-2 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]">← 개요로</button>
+        <button onclick="switchTab('formula')" class="px-4 py-2 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">다음: ② 돈 + 심리 →</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIQUIDITY + PSYCHOLOGY -->
+    <section id="tab-formula" class="tab-panel hidden fade-in space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-[var(--primary)]">핵심 개념 02</span>
+        <h2 class="text-xl sm:text-2xl font-bold">돈(유동성) + 심리 = 추세</h2>
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          코스톨라니는 주식시장의 중·단기 방향을 결정짓는 공식을 단순하고 명쾌하게 요약했습니다.
+          경제 지표가 좋아도 <strong class="text-[var(--foreground)]">시중에 돌고 있는 돈</strong>과
+          <strong class="text-[var(--foreground)]">대중의 심리</strong>가 맞지 않으면 주가는 오르지 않습니다.
+        </p>
+      </div>
+
+      <!-- Interactive Formula Explorer -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-5">
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-center py-2">
+          <div class="px-4 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] min-w-[110px]">
+            <div class="text-xs text-[var(--muted-foreground)]">유동성 (돈)</div>
+            <div id="f-money-val" class="text-lg font-bold font-mono mt-0.5">+2</div>
+          </div>
+          <span class="text-lg font-bold text-[var(--muted-foreground)]">+</span>
+          <div class="px-4 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] min-w-[110px]">
+            <div class="text-xs text-[var(--muted-foreground)]">투자 심리</div>
+            <div id="f-psych-val" class="text-lg font-bold font-mono mt-0.5">+1</div>
+          </div>
+          <span class="text-lg font-bold text-[var(--muted-foreground)]">=</span>
+          <div class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] min-w-[130px]">
+            <div class="text-xs opacity-90">추세 지수</div>
+            <div id="f-trend-val" class="text-lg font-bold font-mono mt-0.5">+3 (상승)</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+          <!-- 2D Quadrant SVG -->
+          <div class="bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-3">
+            <svg id="formula-svg" viewBox="0 0 320 260" class="w-full h-auto" role="img" aria-label="유동성과 심리 4분면">
+              <!-- Backgrounds -->
+              <rect x="40" y="20" width="120" height="100" fill="var(--card)" opacity="0.7" />
+              <rect x="160" y="20" width="120" height="100" fill="var(--success)" opacity="0.14" />
+              <rect x="40" y="120" width="120" height="100" fill="var(--error)" opacity="0.14" />
+              <rect x="160" y="120" width="120" height="100" fill="var(--warning)" opacity="0.14" />
+              <!-- Axes -->
+              <line x1="160" y1="20" x2="160" y2="220" stroke="var(--border)" stroke-width="1.5" />
+              <line x1="40" y1="120" x2="280" y2="120" stroke="var(--border)" stroke-width="1.5" />
+              <rect x="40" y="20" width="240" height="200" fill="none" stroke="var(--border)" stroke-width="1" />
+              <!-- Quadrant Labels -->
+              <text x="100" y="42" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">유동성↓ · 심리↑</text>
+              <text x="100" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">불안한 고점</text>
+
+              <text x="220" y="42" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">유동성↑ · 심리↑</text>
+              <text x="220" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success)">강력 상승장</text>
+
+              <text x="100" y="196" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">유동성↓ · 심리↓</text>
+              <text x="100" y="212" text-anchor="middle" font-size="12" font-weight="600" fill="var(--error)">침체 · 하락장</text>
+
+              <text x="220" y="196" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">유동성↑ · 심리↓</text>
+              <text x="220" y="212" text-anchor="middle" font-size="12" font-weight="600" fill="var(--warning)">바닥권 기회</text>
+
+              <!-- Axis Titles -->
+              <text x="160" y="244" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">← 돈 부족 (고금리·긴축)　　　돈 풍부 (저금리·완화) →</text>
+              <text x="16" y="120" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" transform="rotate(-90 16 120)">심리 (공포 ← → 낙관)</text>
+
+              <!-- Marker -->
+              <circle id="f-dot" cx="208" cy="100" r="8" fill="var(--primary)" stroke="var(--background)" stroke-width="2.5" />
+            </svg>
+          </div>
+
+          <!-- Sliders & Dynamic Analysis -->
+          <div class="space-y-4">
+            <label class="block space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold">돈 (유동성 · 금리 환경)</span>
+                <span id="f-money-desc" class="text-[var(--muted-foreground)]">완화적</span>
+              </div>
+              <input id="f-money" type="range" min="-5" max="5" step="1" value="2" class="w-full accent-[var(--primary)]" />
+              <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+                <span>극심한 긴축 (-5)</span>
+                <span>0</span>
+                <span>풍부한 유동성 (+5)</span>
+              </div>
+            </label>
+
+            <label class="block space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold">심리 (시장 분위기 · 기대감)</span>
+                <span id="f-psych-desc" class="text-[var(--muted-foreground)]">약간 낙관</span>
+              </div>
+              <input id="f-psych" type="range" min="-5" max="5" step="1" value="1" class="w-full accent-[var(--primary)]" />
+              <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+                <span>극심한 공포 (-5)</span>
+                <span>0</span>
+                <span>과열 낙관 (+5)</span>
+              </div>
+            </label>
+
+            <div id="f-analysis" class="rounded-xl p-4 bg-[var(--background)] border border-[var(--card-border)] text-xs leading-relaxed space-y-1.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Pillars Detail -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <h3 class="text-sm font-bold">첫 번째 변수: 돈 (유동성)</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            코스톨라니는 <strong class="text-[var(--foreground)]">금리</strong>를 주식시장의 가장 강력한 지휘봉으로 보았습니다.
+            금리가 내려가면 예금·채권의 매력이 떨어져 자금이 자연스럽게 주식시장으로 흘러 들어옵니다.
+          </p>
+          <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4">
+            <li>중앙은행의 기준금리 인하/인상 및 통화 공급 정책</li>
+            <li>기업 및 가계의 신용(대출) 여건 완화/긴축</li>
+            <li>인플레이션 수준과 국채 금리와의 수익률 격차</li>
+            <li>외국인 자금 유출입과 환율 흐름</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+          <h3 class="text-sm font-bold">두 번째 변수: 심리 (대중의 감정)</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            시중에 돈이 아무리 많아도 사람들이 “주식은 위험하다”며 지갑을 닫으면 가격은 오르지 않습니다.
+            반대로 뉴스가 온통 장밋빛일 때는 빚을 내서라도 주식을 사려 하며 시장을 과열시킵니다.
+          </p>
+          <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4">
+            <li><strong>공포와 비관:</strong> 악재에만 과민 반응하고 호재를 무시</li>
+            <li><strong>탐욕과 낙관:</strong> 호재만 믿고 리스크를 외면하는 현상</li>
+            <li><strong>군중 심리(FOMO):</strong> 남들이 번다는 소식에 뒤늦게 합류</li>
+            <li><strong>코스톨라니의 힌트:</strong> 유동성은 풍부한데 심리만 얼어붙은 때가 가장 매력적</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex justify-between pt-2">
+        <button onclick="switchTab('dog')" class="px-4 py-2 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]">← 이전: ① 주인과 개</button>
+        <button onclick="switchTab('egg')" class="px-4 py-2 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">다음: ③ 달걀 모델 →</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: KOSTOLANY'S EGG -->
+    <section id="tab-egg" class="tab-panel hidden fade-in space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-[var(--primary)]">핵심 개념 03</span>
+        <h2 class="text-xl sm:text-2xl font-bold">코스톨라니의 달걀 (시장 사이클 모델)</h2>
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          주식시장은 항상 상승(A)과 하락(B)의 6단계를 순환합니다. 이 모델의 본질은
+          <strong class="text-[var(--foreground)]">소신파(강한 손)</strong>에서
+          <strong class="text-[var(--foreground)]">부화뇌동파(약한 손)</strong>로 주식이 이동하는 과정입니다.
+        </p>
+      </div>
+
+      <!-- Interactive Egg Diagram + Detail Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center">
+          <div class="text-xs text-[var(--muted-foreground)] mb-2 text-center">
+            달걀 위의 <strong class="text-[var(--foreground)]">A1~B3 단계</strong>를 클릭해 세부 특징을 확인하세요
+          </div>
+          <svg id="egg-svg" viewBox="0 0 360 340" class="w-full max-w-[340px] h-auto" role="img" aria-label="코스톨라니의 달걀 모형">
+            <!-- Egg outline -->
+            <path d="M 180 35 C 265 35, 295 130, 295 200 C 295 275, 248 310, 180 310 C 112 310, 65 275, 65 200 C 65 130, 95 35, 180 35 Z"
+              fill="var(--background)" stroke="var(--border)" stroke-width="2" />
+
+            <!-- Center vertical divider -->
+            <line x1="180" y1="35" x2="180" y2="310" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <!-- Zone labels -->
+            <text x="115" y="175" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success)">상승 국면 (A)</text>
+            <text x="115" y="193" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">소신파 → 대중</text>
+            <text x="245" y="175" text-anchor="middle" font-size="12" font-weight="600" fill="var(--error)">하락 국면 (B)</text>
+            <text x="245" y="193" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">대중 → 소신파</text>
+
+            <!-- Top & Bottom Zones -->
+            <text x="180" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">최고점 · 매도 구역</text>
+            <text x="180" y="330" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">최저점 · 매수 구역</text>
+
+            <!-- Curved directional arrows inside -->
+            <path d="M 105 268 Q 80 220 88 150" fill="none" stroke="var(--success)" stroke-width="1.5" opacity="0.6" />
+            <path d="M 272 150 Q 280 220 255 268" fill="none" stroke="var(--error)" stroke-width="1.5" opacity="0.6" />
+
+            <!-- Nodes populated/updated by JS -->
+            <g class="egg-node" data-stage="A1">
+              <circle cx="105" cy="272" r="22" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
+              <text x="105" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">A1</text>
+            </g>
+            <g class="egg-node" data-stage="A2">
+              <circle cx="72" cy="185" r="22" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
+              <text x="72" y="189" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">A2</text>
+            </g>
+            <g class="egg-node" data-stage="A3">
+              <circle cx="112" cy="82" r="22" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
+              <text x="112" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">A3</text>
+            </g>
+            <g class="egg-node" data-stage="B1">
+              <circle cx="248" cy="82" r="22" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
+              <text x="248" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">B1</text>
+            </g>
+            <g class="egg-node" data-stage="B2">
+              <circle cx="288" cy="185" r="22" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
+              <text x="288" y="189" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">B2</text>
+            </g>
+            <g class="egg-node" data-stage="B3">
+              <circle cx="255" cy="272" r="22" fill="var(--card)" stroke="var(--border)" stroke-width="2" />
+              <text x="255" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">B3</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Stage Detail Panel -->
+        <div id="egg-detail" class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Two Player Types -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">소신파 (강한 손)</h3>
+            <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">장기 · 역발상</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            여유 자금, 깊은 생각, 인내심을 갖춘 소수의 투자자입니다. 대중이 공포에 질려 주식을 내던지는 하락장 끝자락(B3~A1)에서 조용히 주식을 쓸어 담고, 시장이 흥분에 빠질 때(A3) 미련 없이 떠납니다.
+          </p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">부화뇌동파 (약한 손)</h3>
+            <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">단기 · 추격</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            뉴스와 주변 이야기에 휩쓸려 움직이는 다수입니다. 주가가 많이 올라 모두가 돈을 번다는 소식이 들릴 때 뒤늦게 뛰어들고(A3), 조금만 하락해도 공포에 못 이겨 손절(B3)하는 패턴을 반복합니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+        <h3 class="text-sm font-bold">6단계 핵심 요약표</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[560px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-semibold">단계</th>
+                <th class="py-2 pr-3 font-semibold">국면</th>
+                <th class="py-2 pr-3 font-semibold">거래량</th>
+                <th class="py-2 pr-3 font-semibold">보유자 수</th>
+                <th class="py-2 font-semibold">코스톨라니의 전략</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              <tr>
+                <td class="py-2.5 pr-3 font-bold">A1</td>
+                <td class="py-2.5 pr-3">상승 조정 국면</td>
+                <td class="py-2.5 pr-3">적음</td>
+                <td class="py-2.5 pr-3">적음 (소신파 집중)</td>
+                <td class="py-2.5 font-medium text-[var(--success)]">적극 매수</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-bold">A2</td>
+                <td class="py-2.5 pr-3">상승 동행 국면</td>
+                <td class="py-2.5 pr-3">증가</td>
+                <td class="py-2.5 pr-3">증가 시작</td>
+                <td class="py-2.5 font-medium">매수 · 보유</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-bold">A3</td>
+                <td class="py-2.5 pr-3">상승 과장 국면</td>
+                <td class="py-2.5 pr-3">폭발적</td>
+                <td class="py-2.5 pr-3">최다 (대중 쏠림)</td>
+                <td class="py-2.5 font-medium text-[var(--error)]">분할 매도 · 이익 실현</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-bold">B1</td>
+                <td class="py-2.5 pr-3">하락 조정 국면</td>
+                <td class="py-2.5 pr-3">감소</td>
+                <td class="py-2.5 pr-3">감소 시작</td>
+                <td class="py-2.5 font-medium">현금 확보 · 관망</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-bold">B2</td>
+                <td class="py-2.5 pr-3">하락 동행 국면</td>
+                <td class="py-2.5 pr-3">증가</td>
+                <td class="py-2.5 pr-3">계속 감소</td>
+                <td class="py-2.5 font-medium">서두르지 말고 대기</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-bold">B3</td>
+                <td class="py-2.5 pr-3">하락 과장 국면</td>
+                <td class="py-2.5 pr-3">투매 폭발</td>
+                <td class="py-2.5 pr-3">최소 (대중 이탈)</td>
+                <td class="py-2.5 font-medium text-[var(--success)]">용기 있는 분할 매수</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="flex justify-between pt-2">
+        <button onclick="switchTab('formula')" class="px-4 py-2 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]">← 이전: ② 돈 + 심리</button>
+        <button onclick="switchTab('fourg')" class="px-4 py-2 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">다음: ④ 4G 원칙 →</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: 4G -->
+    <section id="tab-fourg" class="tab-panel hidden fade-in space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-[var(--primary)]">핵심 개념 04</span>
+        <h2 class="text-xl sm:text-2xl font-bold">성공적인 투자를 위한 4가지 요소 (4G)</h2>
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          코스톨라니는 투자자가 장기적으로 살아남아 수익을 내기 위해서는 독일어로 모두 <strong class="text-[var(--foreground)]">G</strong>로 시작하는
+          네 가지 요소가 반드시 균형을 이루어야 한다고 강조했습니다. 어느 하나라도 부족하면 시장의 변동성 앞에서 무너지게 됩니다.
+        </p>
+      </div>
+
+      <!-- 4G Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-base shrink-0">G1</span>
+            <div>
+              <h3 class="text-base font-bold">돈 (Geld)</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">빚이 아닌, 당장 쓰지 않아도 되는 여유 자금</p>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            투자의 전제 조건은 ‘언제든 버틸 수 있는 돈’입니다. 전세금, 생활비, 신용융자(빚)로 투자하면 주가가 일시적으로만 하락해도
+            심리가 붕괴되어 가장 나쁜 시점에 강제로 주식을 팔게 됩니다.
+          </p>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs">
+            <span class="font-semibold text-[var(--error)]">흔한 함정:</span> “확실해 보이니 레버리지로 수익을 극대화하자.” → 작은 조정에도 강제 청산 위험.
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-base shrink-0">G2</span>
+            <div>
+              <h3 class="text-base font-bold">생각 (Gedanken)</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">독립적 판단력과 큰 그림을 보는 상상력</p>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            남의 추천 종목이나 뉴스 헤드라인을 그대로 따라가는 사람은 시장이 흔들릴 때 가장 먼저 도망칩니다.
+            코스톨라니가 말한 생각은 복잡한 공식이 아니라 정치·경제·심리의 인과관계를 스스로 연결해 내는 통찰입니다.
+          </p>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs">
+            <span class="font-semibold text-[var(--error)]">흔한 함정:</span> 근거 없이 “오를 것 같다”는 소문에 베팅하고, 하락하면 왜 샀는지조차 잊어버림.
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-base shrink-0">G3</span>
+            <div>
+              <h3 class="text-base font-bold">인내 (Geduld)</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">시장의 소음을 견디고 기다리는 힘</p>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            “주식시장에서 돈은 머리가 아니라 엉덩이로 번다”는 격언과 같습니다.
+            내 분석이 맞아도 시장이 이를 알아봐 주는 데는 몇 달, 혹은 몇 년이 걸릴 수 있습니다.
+            우량주를 사고 <strong class="text-[var(--foreground)]">수면제를 먹고 몇 년 뒤 깨어나라</strong>는 조언이 여기서 나왔습니다.
+          </p>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs">
+            <span class="font-semibold text-[var(--error)]">흔한 함정:</span> 매일 계좌를 열어보며 잦은 매매를 반복하다 수수료와 기회비용으로 수익을 깎아먹음.
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-base shrink-0">G4</span>
+            <div>
+              <h3 class="text-base font-bold">행운 (Glück)</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">통제 불가능한 변수를 인정하는 겸손함</p>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            전쟁, 팬데믹, 갑작스러운 금융위기처럼 아무리 뛰어난 투자자도 예측할 수 없는 블랙스완은 존재합니다.
+            따라서 행운을 강조하는 이유는 요행을 바라라는 뜻이 아니라, 항상 겸손하게 <strong class="text-[var(--foreground)]">분산과 대비</strong>를 갖추라는 의미입니다.
+          </p>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs">
+            <span class="font-semibold text-[var(--error)]">흔한 함정:</span> 몇 번의 성공을 자신의 완벽한 실력으로 착각하고 모든 자산을 한 곳에 집중함.
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 4G Readiness Self-Check -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-5">
+        <div>
+          <h3 class="text-sm font-bold">나의 4G 준비도 셀프 체크</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">각 항목의 현재 점수를 조절해 나의 가장 약한 고리를 확인해 보세요. (행운은 겸손·리스크 대비 수준으로 평가합니다.)</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <div class="space-y-4">
+            <label class="block space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold">돈 (여유 자금 비중)</span>
+                <span id="g-geld-v" class="font-mono font-bold">4 / 5</span>
+              </div>
+              <input id="g-geld" type="range" min="1" max="5" value="4" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold">생각 (독립적 분석력)</span>
+                <span id="g-gedanken-v" class="font-mono font-bold">3 / 5</span>
+              </div>
+              <input id="g-gedanken" type="range" min="1" max="5" value="3" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold">인내 (변동성 견디기)</span>
+                <span id="g-geduld-v" class="font-mono font-bold">2 / 5</span>
+              </div>
+              <input id="g-geduld" type="range" min="1" max="5" value="2" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold">행운 대비 (분산 · 겸손)</span>
+                <span id="g-gluck-v" class="font-mono font-bold">3 / 5</span>
+              </div>
+              <input id="g-gluck" type="range" min="1" max="5" value="3" class="w-full accent-[var(--primary)]" />
+            </label>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Bar chart -->
+            <div id="fourg-bars" class="space-y-2.5 bg-[var(--background)] border border-[var(--card-border)] rounded-xl p-4">
+              <!-- Populated by JS -->
+            </div>
+            <div id="fourg-feedback" class="text-xs leading-relaxed p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between pt-2">
+        <button onclick="switchTab('egg')" class="px-4 py-2 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]">← 이전: ③ 달걀 모델</button>
+        <button onclick="switchTab('speculator')" class="px-4 py-2 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">다음: ⑤ 투기자의 정의 →</button>
+      </div>
+    </section>
+
+    <!-- TAB 5: SPECULATOR DEFINITION -->
+    <section id="tab-speculator" class="tab-panel hidden fade-in space-y-6">
+      <div class="space-y-2">
+        <span class="text-xs font-bold text-[var(--primary)]">핵심 개념 05</span>
+        <h2 class="text-xl sm:text-2xl font-bold">코스톨라니가 말하는 ‘투기자’의 정의</h2>
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          우리는 보통 ‘투기’를 부정적인 도박으로 생각하지만, 코스톨라니는 스스로를 자랑스럽게
+          <strong class="text-[var(--foreground)]">투기자(Speculator)</strong>라고 불렀습니다.
+          그는 시장 참여자를 세 부류로 명확히 구분했습니다.
+        </p>
+      </div>
+
+      <!-- 3 Types Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)]">경계 대상</span>
+          </div>
+          <h3 class="text-base font-bold">도박꾼 (Gambler)</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            경제나 기업의 본질에는 관심이 없고 오직 ‘오늘의 팁’, 소문, 단기 차트 요행에 기대어
+            빠른 한 방을 노리는 사람입니다. 시장이 주는 스릴 자체를 즐기다 결국 자본을 잃기 쉽습니다.
+          </p>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">안정 지향</span>
+          </div>
+          <h3 class="text-base font-bold">장기 투자자 (Investor)</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            우량 주식과 채권을 골라 오랜 기간 보유하며 배당과 이자, 경제 성장의 열매를 나누는 사람입니다.
+            거시적 사이클 전환을 적극적으로 매매하기보다 꾸준한 축적과 안정성을 중시합니다.
+          </p>
+        </div>
+
+        <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">코스톨라니의 이상</span>
+          </div>
+          <h3 class="text-base font-bold">투기자 (Speculator)</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            정치, 경제, 통화정책, 대중 심리의 거대한 변화를 먼저 읽어내고, 남들과 반대로 움직일 용기로
+            리스크를 감수하는 <strong class="text-[var(--foreground)]">지적인 전략가</strong>입니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Comparison Filter -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold">세 부류 상세 비교표</h3>
+          <div class="flex gap-1.5 text-xs">
+            <button data-spec-filter="all" class="spec-filter px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]">전체 보기</button>
+            <button data-spec-filter="mindset" class="spec-filter px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]">태도 · 심리</button>
+            <button data-spec-filter="method" class="spec-filter px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]">분석 · 전략</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[560px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-semibold w-24">비교 기준</th>
+                <th class="py-2 pr-3 font-semibold">도박꾼</th>
+                <th class="py-2 pr-3 font-semibold">장기 투자자</th>
+                <th class="py-2 font-semibold text-[var(--primary)]">투기자 (코스톨라니)</th>
+              </tr>
+            </thead>
+            <tbody id="spec-table-body" class="divide-y divide-[var(--card-border)]">
+              <tr data-cat="method">
+                <td class="py-2.5 pr-3 font-semibold">판단 근거</td>
+                <td class="py-2.5 pr-3 text-[var(--muted-foreground)]">소문, 직감, 단기 팁</td>
+                <td class="py-2.5 pr-3 text-[var(--muted-foreground)]">기업의 배당·안정성</td>
+                <td class="py-2.5 font-medium">거시 경제 · 유동성 · 대중 심리</td>
+              </tr>
+              <tr data-cat="method">
+                <td class="py-2.5 pr-3 font-semibold">시간 지평</td>
+                <td class="py-2.5 pr-3 text-[var(--muted-foreground)]">몇 분 ~ 며칠 (초단기)</td>
+                <td class="py-2.5 pr-3 text-[var(--muted-foreground)]">수년 ~ 수십 년</td>
+                <td class="py-2.5 font-medium">중장기 (사이클 전환기까지)</td>
+              </tr>
+              <tr data-cat="mindset">
+                <td class="py-2.5 pr-3 font-semibold">대중과의 관계</td>
+                <td class="py-2.5 pr-3 text-[var(--muted-foreground)]">대중 열풍을 그대로 추격</td>
+                <td class="py-2.5 pr-3 text-[var(--muted-foreground)]">대중의 움직임에 무관심</td>
+                <td class="py-2.5 font-medium">대중의 과잉 반응에 역행</td>
+              </tr>
+              <tr data-cat="mindset">
+                <td class="py-2.5 pr-3 font-semibold">리스크 태도</td>
+                <td class="py-2.5 pr-3 text-[var(--muted-foreground)]">무모한 올인 · 빚투</td>
+                <td class="py-2.5 pr-3 text-[var(--muted-foreground)]">최대한 회피 · 분산</td>
+                <td class="py-2.5 font-medium">계산된 리스크를 의식적으로 수용</td>
+              </tr>
+              <tr data-cat="mindset">
+                <td class="py-2.5 pr-3 font-semibold">손실 시 대응</td>
+                <td class="py-2.5 pr-3 text-[var(--muted-foreground)]">패닉 손절 or 물타기</td>
+                <td class="py-2.5 pr-3 text-[var(--muted-foreground)]">흔들림 없이 장기 보유</td>
+                <td class="py-2.5 font-medium">가설 재점검 후 틀리면 즉시 수정</td>
+              </tr>
+              <tr data-cat="method">
+                <td class="py-2.5 pr-3 font-semibold">핵심 자질</td>
+                <td class="py-2.5 pr-3 text-[var(--muted-foreground)]">운과 자극 추구</td>
+                <td class="py-2.5 pr-3 text-[var(--muted-foreground)]">성실함과 꾸준함</td>
+                <td class="py-2.5 font-medium">상상력 · 통찰 · 독립심 · 인내</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quote Box -->
+      <div class="bg-[var(--card)] border-l-4 border-[var(--primary)] border-y border-r border-y-[var(--border)] border-r-[var(--border)] rounded-r-xl p-5 space-y-2">
+        <p class="text-sm font-medium leading-relaxed">
+          “모든 도박꾼은 패배자이지만, 모든 투기자가 패배자는 아니다. 진정한 투기자는
+          성공을 쫓는 대신 <span class="text-[var(--primary)] font-bold">시장의 비이성을 이용하는 전략가</span>다.”
+        </p>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          — 코스톨라니는 자신의 생각이 틀렸음을 깨달았을 때는 자존심을 버리고 빠르게 인정하는 유연함 또한 투기자의 핵심 덕목으로 꼽았습니다.
+        </p>
+      </div>
+
+      <div class="flex justify-between pt-2">
+        <button onclick="switchTab('fourg')" class="px-4 py-2 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]">← 이전: ④ 4G 원칙</button>
+        <button onclick="switchTab('quiz')" class="px-4 py-2 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">다음: 자가 점검 퀴즈 →</button>
+      </div>
+    </section>
+
+    <!-- TAB 6: QUIZ -->
+    <section id="tab-quiz" class="tab-panel hidden fade-in space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-1">
+          <span class="text-xs font-bold text-[var(--primary)]">이해도 확인</span>
+          <h2 class="text-xl sm:text-2xl font-bold">5대 핵심 개념 자가 점검 퀴즈</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">각 개념당 1문항씩 총 5문항입니다. 선택하면 즉시 해설이 표시됩니다.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="quiz-score" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold font-mono">점수: 0 / 5</span>
+          <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium">다시 풀기</button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="space-y-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <div id="quiz-summary" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 text-center space-y-2">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 pb-8 pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
+    <span>『돈, 뜨겁게 사랑하고 차갑게 다루어라』 핵심 개념 정리</span>
+    <span>교육용 참고 자료 · 투자 권유가 아닙니다.</span>
+  </footer>
+
+  <script>
+    // -------- TAB SWITCHING --------
+    const tabs = ['overview', 'dog', 'formula', 'egg', 'fourg', 'speculator', 'quiz'];
+
+    function switchTab(tabId) {
+      if (!tabs.includes(tabId)) return;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('bg-[var(--primary)]', active);
+        btn.classList.toggle('text-[var(--primary-foreground)]', active);
+        btn.classList.toggle('border-[var(--border)]', !active);
+        btn.classList.toggle('text-[var(--muted-foreground)]', !active);
+        btn.classList.toggle('hover:text-[var(--foreground)]', !active);
+        btn.classList.toggle('hover:bg-[var(--card)]', !active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // -------- CONCEPT 1: DOG AND OWNER SVG --------
+    const dogVolInput = document.getElementById('dog-vol');
+    const dogTimeInput = document.getElementById('dog-time');
+    const dogVolLabel = document.getElementById('dog-vol-label');
+    const dogTimeLabel = document.getElementById('dog-time-label');
+    const dogStatus = document.getElementById('dog-status');
+    const dogSvg = document.getElementById('dog-svg');
+
+    let dogBias = 0; // -1 panic, 0 normal, 1 bubble
+
+    function renderDogChart() {
+      const vol = Number(dogVolInput.value);
+      const tPct = Number(dogTimeInput.value);
+      const month = Math.round((tPct / 100) * 12);
+
+      const volWord = vol < 25 ? '낮음' : vol < 50 ? '보통' : '높음';
+      dogVolLabel.textContent = `${volWord} (${vol})`;
+      dogTimeLabel.textContent = `${month}개월 차`;
+
+      const width = 700, height = 260;
+      const padL = 46, padR = 24, padT = 24, padB = 34;
+      const chartW = width - padL - padR;
+      const chartH = height - padT - padB;
+
+      const N = 80;
+      const ownerPts = [];
+      const dogPts = [];
+
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        const x = padL + u * chartW;
+        // Owner steady upward slope
+        const ownerYVal = 0.25 + 0.5 * u;
+        const ownerY = padT + (1 - ownerYVal) * chartH;
+
+        // Dog oscillation around owner
+        const wave = Math.sin(u * Math.PI * 5) * 0.65 + Math.sin(u * Math.PI * 11) * 0.35;
+        const biasBump = dogBias * Math.exp(-Math.pow((u - 0.5) / 0.22, 2)) * 0.28;
+        const offset = (wave * (vol / 210)) + biasBump;
+        let dogYVal = ownerYVal + offset;
+        dogYVal = Math.max(0.05, Math.min(0.95, dogYVal));
+        const dogY = padT + (1 - dogYVal) * chartH;
+
+        ownerPts.push({ x, y: ownerY, v: ownerYVal });
+        dogPts.push({ x, y: dogY, v: dogYVal });
+      }
+
+      const ownerPath = ownerPts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+      const dogPath = dogPts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+
+      const idx = Math.min(N, Math.round((tPct / 100) * N));
+      const oNow = ownerPts[idx];
+      const dNow = dogPts[idx];
+      const diff = dNow.v - oNow.v;
+
+      dogSvg.innerHTML = `
+        <g stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" opacity="0.7">
+          <line x1="${padL}" y1="${padT}" x2="${width - padR}" y2="${padT}" />
+          <line x1="${padL}" y1="${padT + chartH * 0.5}" x2="${width - padR}" y2="${padT + chartH * 0.5}" />
+          <line x1="${padL}" y1="${padT + chartH}" x2="${width - padR}" y2="${padT + chartH}" />
+        </g>
+        <text x="${padL - 8}" y="${padT + 5}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">고평가</text>
+        <text x="${padL - 8}" y="${padT + chartH * 0.5 + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">균형</text>
+        <text x="${padL - 8}" y="${padT + chartH + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">저평가</text>
+
+        <text x="${padL}" y="${height - 10}" font-size="12" fill="var(--muted-foreground)">출발 (0개월)</text>
+        <text x="${width - padR}" y="${height - 10}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">장기 목적지 (12개월)</text>
+
+        <!-- Leash line between owner and dog at selected time -->
+        <line x1="${oNow.x}" y1="${oNow.y}" x2="${dNow.x}" y2="${dNow.y}" stroke="var(--warning)" stroke-width="2" stroke-dasharray="4 3" />
+
+        <!-- Lines -->
+        <path d="${ownerPath}" fill="none" stroke="var(--chart-1)" stroke-width="3" stroke-linecap="round" />
+        <path d="${dogPath}" fill="none" stroke="var(--chart-2)" stroke-width="2.2" stroke-linejoin="round" opacity="0.92" />
+
+        <!-- Current markers -->
+        <circle cx="${oNow.x}" cy="${oNow.y}" r="6" fill="var(--chart-1)" stroke="var(--background)" stroke-width="2" />
+        <circle cx="${dNow.x}" cy="${dNow.y}" r="6" fill="var(--chart-2)" stroke="var(--background)" stroke-width="2" />
+
+        <!-- Legend -->
+        <g transform="translate(${padL + 10}, ${padT - 8})">
+          <line x1="0" y1="0" x2="18" y2="0" stroke="var(--chart-1)" stroke-width="3" />
+          <text x="24" y="4" font-size="12" fill="var(--foreground)">주인 (실물 경제)</text>
+          <line x1="130" y1="0" x2="148" y2="0" stroke="var(--chart-2)" stroke-width="2.5" />
+          <text x="154" y="4" font-size="12" fill="var(--foreground)">개 (주식시장)</text>
+          <line x1="255" y1="0" x2="273" y2="0" stroke="var(--warning)" stroke-width="2" stroke-dasharray="4 2" />
+          <text x="279" y="4" font-size="12" fill="var(--foreground)">괴리 (목줄)</text>
+        </g>
+      `;
+
+      let msg = '';
+      if (diff > 0.14) {
+        msg = `<strong style="color: var(--error)">▲ 주가가 경제보다 크게 앞서가는 구간 (과대평가 위험)</strong> — 개가 주인의 보폭보다 훨씬 앞으로 달려 나갔습니다. 대중이 낙관에 빠져 있을 때이지만, 목줄이 당겨지면 언제든 조정이 올 수 있습니다.`;
+      } else if (diff < -0.14) {
+        msg = `<strong style="color: var(--success)">▼ 주가가 경제보다 크게 뒤처진 구간 (저평가 기회)</strong> — 공포 때문에 개가 주인 뒤로 멀리 처졌습니다. 펀더멘털(주인)의 방향이 여전히 우상향이라면 소신파가 주목할 만한 시점입니다.`;
+      } else {
+        msg = `<strong style="color: var(--primary)">● 주가와 경제가 나란히 걷는 구간 (균형 상태)</strong> — 시장 심리가 과도한 흥분이나 공포 없이 실물 경제의 흐름과 비슷한 보폭을 유지하고 있습니다.`;
+      }
+      dogStatus.innerHTML = msg;
+    }
+
+    dogVolInput.addEventListener('input', () => { dogBias = 0; renderDogChart(); });
+    dogTimeInput.addEventListener('input', renderDogChart);
+    document.querySelectorAll('.dog-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.dogPreset;
+        if (p === 'normal') { dogVolInput.value = 30; dogTimeInput.value = 50; dogBias = 0; }
+        if (p === 'bubble') { dogVolInput.value = 55; dogTimeInput.value = 50; dogBias = 1; }
+        if (p === 'panic')  { dogVolInput.value = 55; dogTimeInput.value = 50; dogBias = -1; }
+        renderDogChart();
+      });
+    });
+
+    // -------- CONCEPT 2: LIQUIDITY + PSYCHOLOGY --------
+    const fMoney = document.getElementById('f-money');
+    const fPsych = document.getElementById('f-psych');
+    const fMoneyVal = document.getElementById('f-money-val');
+    const fPsychVal = document.getElementById('f-psych-val');
+    const fTrendVal = document.getElementById('f-trend-val');
+    const fMoneyDesc = document.getElementById('f-money-desc');
+    const fPsychDesc = document.getElementById('f-psych-desc');
+    const fDot = document.getElementById('f-dot');
+    const fAnalysis = document.getElementById('f-analysis');
+
+    function fmtSign(n) { return n > 0 ? `+${n}` : `${n}`; }
+
+    function renderFormula() {
+      const m = Number(fMoney.value);
+      const p = Number(fPsych.value);
+      const sum = m + p;
+
+      fMoneyVal.textContent = fmtSign(m);
+      fPsychVal.textContent = fmtSign(p);
+
+      let trendText = '횡보';
+      if (sum >= 5) trendText = '강력 상승';
+      else if (sum >= 2) trendText = '완만한 상승';
+      else if (sum <= -5) trendText = '강력 하락';
+      else if (sum <= -2) trendText = '하락 압력';
+      fTrendVal.textContent = `${fmtSign(sum)} (${trendText})`;
+
+      fMoneyDesc.textContent = m >= 3 ? '매우 풍부' : m >= 1 ? '완화적' : m === 0 ? '중립' : m >= -2 ? '긴축적' : '극심한 긴축';
+      fPsychDesc.textContent = p >= 3 ? '과열 낙관' : p >= 1 ? '약간 낙관' : p === 0 ? '중립' : p >= -2 ? '불안 · 위축' : '극심한 공포';
+
+      // Position dot: x in [40..280] for m in [-5..5], y in [220..20] for p in [-5..5]
+      const cx = 160 + (m / 5) * 112;
+      const cy = 120 - (p / 5) * 92;
+      fDot.setAttribute('cx', cx);
+      fDot.setAttribute('cy', cy);
+
+      let title = '', body = '';
+      if (m > 0 && p > 0) {
+        title = '유동성↑ + 심리↑ : 전형적인 상승장';
+        body = '돈과 심리가 같은 방향으로 힘을 실어 주는 가장 강한 상승 구간입니다. 다만 두 수치가 모두 극단(+4~+5)에 가까워지면 과열(A3) 경계가 필요합니다.';
+      } else if (m > 0 && p <= 0) {
+        title = '유동성↑ + 심리↓ : 코스톨라니가 사랑한 바닥권 기회';
+        body = '시중에 돈은 풀리기 시작했는데 대중은 여전히 공포에 떨며 주식을 외면합니다. 심리가 돌아서는 순간 강한 반등의 불씨가 될 수 있는 핵심 관찰 구간입니다.';
+      } else if (m <= 0 && p > 0) {
+        title = '유동성↓ + 심리↑ : 연료가 떨어져 가는 불안한 고점';
+        body = '투자자들은 여전히 낙관적이지만 금리 상승·긴축으로 돈이 마르고 있습니다. 호재에 반응이 둔해지며 하락 전환(B1)이 시작되기 쉬운 구간입니다.';
+      } else {
+        title = '유동성↓ + 심리↓ : 침체와 하락장';
+        body = '돈도 마르고 심리도 얼어붙어 주가가 쉽게 힘을 쓰지 못합니다. 무리하게 바닥을 예측하기보다 금리나 유동성 정책이 완화될 조짐을 차분히 기다려야 합니다.';
+      }
+      fAnalysis.innerHTML = `<div class="font-bold text-[var(--foreground)]">${title}</div><div class="text-[var(--muted-foreground)]">${body}</div>`;
+    }
+
+    fMoney.addEventListener('input', renderFormula);
+    fPsych.addEventListener('input', renderFormula);
+
+    // -------- CONCEPT 3: KOSTOLANY'S EGG --------
+    const eggStages = {
+      A1: {
+        badge: '상승 1단계 · 매수 구역',
+        title: 'A1 — 상승 조정 국면',
+        price: '바닥을 다지고 완만하게 반등 시작',
+        volume: '매우 적음 (시장 무관심)',
+        holders: '최소 (소신파 중심)',
+        psychology: '언론은 여전히 비관적이지만 더 이상 악재에 주가가 크게 빠지지 않습니다.',
+        action: '용기 있게 분할 매수를 시작하는 구간입니다. 남들이 떠난 자리에서 조용히 주식을 모읍니다.'
+      },
+      A2: {
+        badge: '상승 2단계 · 보유/추매',
+        title: 'A2 — 상승 동행 국면',
+        price: '추세적으로 우상향',
+        volume: '점진적으로 증가',
+        holders: '서서히 증가',
+        psychology: '경제 회복 뉴스가 나오고 일부 투자자들이 시장에 복귀하기 시작합니다.',
+        action: '보유한 주식을 굳건히 들고 가며, 추세를 확인한 자금을 추가 투입할 수 있습니다.'
+      },
+      A3: {
+        badge: '상승 3단계 · 매도 구역',
+        title: 'A3 — 상승 과장 국면 (과열)',
+        price: '가파른 급등과 버블 형성',
+        volume: '폭발적으로 증가',
+        holders: '최다 (부화뇌동파 대거 유입)',
+        psychology: '누구나 주식 이야기를 하며 “이번에는 다르다”는 낙관론이 지배합니다.',
+        action: '소신파는 이 시점에 미련 없이 분할 매도하며 현금을 확보합니다.'
+      },
+      B1: {
+        badge: '하락 1단계 · 경계/관망',
+        title: 'B1 — 하락 조정 국면',
+        price: '고점 대비 하락 시작',
+        volume: '점차 감소',
+        holders: '감소 시작',
+        psychology: '대중은 “일시적 조정일 뿐”이라며 여전히 희망을 버리지 않습니다.',
+        action: '서둘러 저점 매수에 나서지 말고, 유동성과 금리의 방향을 냉정하게 지켜봅니다.'
+      },
+      B2: {
+        badge: '하락 2단계 · 대기',
+        title: 'B2 — 하락 동행 국면',
+        price: '뚜렷한 하락 추세 지속',
+        volume: '손절 매물로 다시 증가',
+        holders: '부화뇌동파 이탈 확대',
+        psychology: '희망이 실망으로 바뀌며 악재가 연달아 헤드라인을 장식합니다.',
+        action: '현금을 지키며 인내하는 시기입니다. 섣부른 물타기는 금물입니다.'
+      },
+      B3: {
+        badge: '하락 3단계 · 매수 준비',
+        title: 'B3 — 하락 과장 국면 (패닉)',
+        price: '펀더멘털과 무관한 투매 급락',
+        volume: '공포 투매로 폭발 후 급감',
+        holders: '최소 (대중 완전 이탈)',
+        psychology: '“주식은 도박”이라는 극단적 비관론이 사회 전체를 감쌉니다.',
+        action: '가장 두렵지만 가장 값싼 구간입니다. 여유 자금으로 천천히 분할 매수를 준비합니다.'
+      }
+    };
+
+    const eggDetail = document.getElementById('egg-detail');
+    let currentEgg = 'A1';
+
+    function renderEgg(stageKey) {
+      currentEgg = stageKey;
+      document.querySelectorAll('.egg-node').forEach(node => {
+        const active = node.dataset.stage === stageKey;
+        const circle = node.querySelector('circle');
+        const text = node.querySelector('text');
+        if (active) {
+          circle.setAttribute('fill', 'var(--primary)');
+          circle.setAttribute('stroke', 'var(--primary)');
+          text.setAttribute('fill', 'var(--primary-foreground)');
+        } else {
+          circle.setAttribute('fill', 'var(--card)');
+          circle.setAttribute('stroke', 'var(--border)');
+          text.setAttribute('fill', 'var(--foreground)');
+        }
+      });
+
+      const s = eggStages[stageKey];
+      eggDetail.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">${s.badge}</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">${stageKey} / 6단계</span>
+          </div>
+          <h3 class="text-lg font-bold">${s.title}</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">주가 흐름</div>
+              <div class="font-semibold mt-0.5">${s.price}</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">거래량</div>
+              <div class="font-semibold mt-0.5">${s.volume}</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">주식 보유자</div>
+              <div class="font-semibold mt-0.5">${s.holders}</div>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-1 text-xs leading-relaxed">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <strong class="text-[var(--foreground)]">시장 심리:</strong>
+              <span class="text-[var(--muted-foreground)]"> ${s.psychology}</span>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
+              <strong class="text-[var(--primary)]">코스톨라니의 전략:</strong>
+              <span class="text-[var(--foreground)]"> ${s.action}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)] text-xs">
+          <button onclick="stepEgg(-1)" class="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)]">← 이전 단계</button>
+          <button onclick="stepEgg(1)" class="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)]">다음 단계 →</button>
+        </div>
+      `;
+    }
+
+    const eggOrder = ['A1', 'A2', 'A3', 'B1', 'B2', 'B3'];
+    function stepEgg(dir) {
+      const i = eggOrder.indexOf(currentEgg);
+      const next = (i + dir + eggOrder.length) % eggOrder.length;
+      renderEgg(eggOrder[next]);
+    }
+
+    document.querySelectorAll('.egg-node').forEach(node => {
+      node.addEventListener('click', () => renderEgg(node.dataset.stage));
+    });
+
+    // -------- CONCEPT 4: 4G SELF CHECK --------
+    const gInputs = [
+      { id: 'g-geld', label: '돈 (Geld)', tip: '투자금 중 빚이나 단기 필요자금이 있다면 먼저 정리해 여유 자금 비중을 높이세요.' },
+      { id: 'g-gedanken', label: '생각 (Gedanken)', tip: '매수 전에 “왜 오를 것인가”, “무엇이 틀리면 팔 것인가”를 한 문장으로 적어보세요.' },
+      { id: 'g-geduld', label: '인내 (Geduld)', tip: '계좌 확인 횟수를 줄이고, 단기 뉴스보다 큰 사이클 흐름에 집중하는 연습이 필요합니다.' },
+      { id: 'g-gluck', label: '행운 대비 (Glück)', tip: '예측 불가능한 위기를 인정하고 자산 분산과 현금 비중으로 겸손하게 대비하세요.' }
+    ];
+
+    function render4G() {
+      const barsEl = document.getElementById('fourg-bars');
+      const fbEl = document.getElementById('fourg-feedback');
+      let minScore = 6;
+      let weakest = gInputs[0];
+
+      let html = '';
+      let total = 0;
+      gInputs.forEach(item => {
+        const val = Number(document.getElementById(item.id).value);
+        total += val;
+        document.getElementById(item.id + '-v').textContent = `${val} / 5`;
+        if (val < minScore) {
+          minScore = val;
+          weakest = item;
+        }
+        const pct = (val / 5) * 100;
+        const color = val >= 4 ? 'var(--success)' : val === 3 ? 'var(--warning)' : 'var(--error)';
+        html += `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="font-medium">${item.label}</span>
+              <span class="font-mono text-[var(--muted-foreground)]">${pct}%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-200" style="width:${pct}%; background:${color};"></div>
+            </div>
+          </div>
+        `;
+      });
+      barsEl.innerHTML = html;
+
+      fbEl.innerHTML = `
+        <div class="font-bold text-[var(--foreground)] mb-1">총점 ${total} / 20 · 보완이 필요한 고리: <span style="color: var(--primary)">${weakest.label}</span></div>
+        <div class="text-[var(--muted-foreground)]">${weakest.tip}</div>
+      `;
+    }
+
+    gInputs.forEach(item => {
+      document.getElementById(item.id).addEventListener('input', render4G);
+    });
+
+    // -------- CONCEPT 5: SPECULATOR TABLE FILTER --------
+    document.querySelectorAll('.spec-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.specFilter;
+        document.querySelectorAll('.spec-filter').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('bg-[var(--primary)]', active);
+          b.classList.toggle('text-[var(--primary-foreground)]', active);
+          b.classList.toggle('bg-[var(--background)]', !active);
+        });
+        document.querySelectorAll('#spec-table-body tr').forEach(row => {
+          row.classList.toggle('hidden', f !== 'all' && row.dataset.cat !== f);
+        });
+      });
+    });
+
+    // -------- QUIZ --------
+    const quizData = [
+      {
+        concept: '① 주인과 개',
+        q: '“주인과 개의 비유”에서 장기적으로 주식시장(개)을 결국 자기 곁으로 끌어당기는 주인은 무엇을 뜻하나요?',
+        options: ['하루 단위 거래량', '실물 경제(펀더멘털)', '증권사 추천 리포트', '단기 뉴스 헤드라인'],
+        answer: 1,
+        exp: '주인은 경제(펀더멘털)를 의미합니다. 개(주식시장)는 단기적으로 크게 앞서거나 뒤처지지만 장기적으로는 경제의 본질적 흐름으로 수렴합니다.'
+      },
+      {
+        concept: '② 돈 + 심리 = 추세',
+        q: '코스톨라니의 관점에서 가장 매력적인 바닥권 매수 기회에 가까운 조합은 무엇인가요?',
+        options: [
+          '돈(유동성)이 마르고, 대중의 심리는 과열된 상태',
+          '돈(유동성)이 풍부해지기 시작하지만, 대중 심리는 여전히 공포에 빠진 상태',
+          '돈(유동성)이 풍부하고, 누구나 주식으로 돈을 벌겠다며 뛰어드는 상태',
+          '돈(유동성)이 줄어들고, 기업 실적 전망도 계속 악화되는 상태'
+        ],
+        answer: 1,
+        exp: '유동성(돈)이 받쳐 주는데 심리만 얼어붙은 시점은 가격이 싸고 상승 연료가 준비된 구간입니다. 반면 유동성↑·심리↑가 극단에 이르면 과열을 경계해야 합니다.'
+      },
+      {
+        concept: '③ 코스톨라니의 달걀',
+        q: '코스톨라니의 달걀에서 거래량이 폭발하고, 부화뇌동파(대중)가 시장에 대거 몰려드는 상승 과장 국면(A3)에서 소신파의 행동은?',
+        options: ['신용융자로 추가 매수', '아무것도 하지 않고 평생 방치', '분할 매도하며 현금 확보', '주변 지인에게 강력 추천'],
+        answer: 2,
+        exp: 'A3(상승 과장 국면)에서는 주식이 소신파에서 부화뇌동파로 넘어갑니다. 소신파는 대중의 열기가 극에 달했을 때 이익을 실현하고 다음 사이클을 기다립니다.'
+      },
+      {
+        concept: '④ 4G 원칙',
+        q: '코스톨라니가 “우량주를 사고 수면제를 먹고 몇 년 뒤 깨어나라”고 비유하며 강조한 요소는?',
+        options: ['돈 (Geld)', '생각 (Gedanken)', '인내 (Geduld)', '행운 (Glück)'],
+        answer: 2,
+        exp: '시장의 소음과 단기 변동성을 견디며 생각이 현실화될 때까지 기다리는 힘, 즉 인내(Geduld)를 강조한 유명한 비유입니다.'
+      },
+      {
+        concept: '⑤ 투기자의 정의',
+        q: '코스톨라니가 말한 진정한 ‘투기자(Speculator)’와 ‘도박꾼(Gambler)’을 가르는 가장 중요한 차이는?',
+        options: [
+          '투자 금액이 큰지 작은지',
+          '거시 흐름과 심리를 스스로 분석하고 리스크를 계산하는지',
+          '매일 차트를 보며 단타 매매를 하는지',
+          '레버리지(빚)를 얼마나 적극적으로 쓰는지'
+        ],
+        answer: 1,
+        exp: '도박꾼은 요행과 팁에 의존하지만, 진정한 투기자는 정치·경제·유동성·심리를 스스로 통찰하고 계산된 리스크를 감수하는 지적인 전략가입니다.'
+      }
+    ];
+
+    let quizAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = quizData.map((item, qi) => {
+        const picked = quizAnswers[qi];
+        const answered = picked !== undefined;
+        const isCorrect = picked === item.answer;
+
+        const optsHtml = item.options.map((opt, oi) => {
+          let cls = 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]';
+          if (answered) {
+            if (oi === item.answer) cls = 'bg-[var(--success)]/15 border-[var(--success)] text-[var(--foreground)] font-semibold';
+            else if (oi === picked) cls = 'bg-[var(--error)]/15 border-[var(--error)] text-[var(--foreground)]';
+            else cls = 'bg-[var(--background)] border-[var(--card-border)] opacity-60';
+          }
+          return `
+            <button ${answered ? 'disabled' : ''} onclick="answerQuiz(${qi}, ${oi})"
+              class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs transition-colors ${cls}">
+              <span class="font-mono font-bold mr-2">${oi + 1}.</span>${opt}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">${item.concept}</span>
+              ${answered ? `<span class="text-xs font-bold" style="color:${isCorrect ? 'var(--success)' : 'var(--error)'}">${isCorrect ? '정답 ✓' : '오답 ✕'}</span>` : ''}
+            </div>
+            <p class="text-sm font-semibold leading-snug">${item.q}</p>
+            <div class="grid grid-cols-1 gap-2">${optsHtml}</div>
+            ${answered ? `
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] leading-relaxed">
+                <strong class="text-[var(--foreground)]">해설:</strong> ${item.exp}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const score = Object.keys(quizAnswers).reduce((acc, k) => acc + (quizAnswers[k] === quizData[k].answer ? 1 : 0), 0);
+      document.getElementById('quiz-score').textContent = `점수: ${score} / ${quizData.length}`;
+
+      const summary = document.getElementById('quiz-summary');
+      if (Object.keys(quizAnswers).length === quizData.length) {
+        summary.classList.remove('hidden');
+        const msg = score === 5
+          ? '완벽합니다! 코스톨라니의 5대 핵심 철학을 정확히 이해하셨습니다.'
+          : score >= 3
+          ? '훌륭합니다! 헷갈렸던 개념의 탭을 다시 한 번 눌러 복습해 보세요.'
+          : '좋은 시작입니다! 각 개념의 인터랙티브 시각화를 직접 조작해 보면 훨씬 쉽게 기억됩니다.';
+        summary.innerHTML = `
+          <div class="text-base font-bold">자가 점검 완료 — ${score} / 5점</div>
+          <p class="text-xs text-[var(--muted-foreground)]">${msg}</p>
+        `;
+      } else {
+        summary.classList.add('hidden');
+      }
+    }
+
+    function answerQuiz(qi, oi) {
+      if (quizAnswers[qi] !== undefined) return;
+      quizAnswers[qi] = oi;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      renderQuiz();
+    }
+
+    // -------- INIT --------
+    switchTab('overview');
+    renderDogChart();
+    renderFormula();
+    renderEgg('A1');
+    render4G();
+    renderQuiz();
+  </script>
+</body>
+</html>
